@@ -2758,3 +2758,24 @@ body {
     radial-gradient(ellipse at 90% 86%,rgba(181,37,57,.72),transparent 39%),
     linear-gradient(125deg,#173e32 0%,#481a2a 57%,#8f2038 100%);
 }
+
+/* Typographie unifiée pour les deux repères de la page. */
+.subtitle {
+  font-family: 'Syne', 'DM Sans', sans-serif;
+  font-size: clamp(14px, 1.8vw, 16px);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.section-heading #date-message {
+  font-family: 'Syne', 'DM Sans', sans-serif;
+  font-size: clamp(13px, 1.55vw, 15px);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.45;
+}
+@media (max-width: 650px) {
+  .subtitle { font-size: 14px; }
+  .section-heading #date-message { font-size: 13px; }
+}
