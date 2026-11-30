@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#451d2a">
+    <title>Ton calendrier de l'Avent ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <section id="opening-screen" class="opening-screen" role="dialog" aria-modal="true" aria-labelledby="opening-title">
+        <div class="opening-card">
+            <div class="gift-scene" aria-hidden="true">
+                <span class="gift-sparkle sparkle-one">✦</span>
+                <span class="gift-sparkle sparkle-two">✧</span>
+                <span class="gift-sparkle sparkle-three">✦</span>
+                <div class="gift-box">
+                    <span class="gift-ribbon ribbon-vertical"></span>
+                    <span class="gift-ribbon ribbon-horizontal"></span>
+                    <span class="gift-lid"><i></i><b></b></span>
+                    <span class="gift-bow bow-left"></span>
+                    <span class="gift-bow bow-right"></span>
+                    <span class="gift-knot"></span>
+                </div>
+            </div>
+            <p class="opening-eyebrow">Une petite question avant ta surprise</p>
+            <h1 id="opening-title">Pour ouvrir<br><em>ton calendrier…</em></h1>
+            <p class="opening-question">Quelle est la date à laquelle nous nous sommes mis en couple ?</p>
+            <form id="opening-answer-form" class="opening-form">
+                <label class="sr-only" for="opening-answer">Ta réponse, au format JJ/MM/AA ou JJ/MM/AAAA</label>
+                <input id="opening-answer" name="answer" type="text" inputmode="text" autocomplete="off" maxlength="10" pattern="[0-9]{2}/[0-9]{2}/([0-9]{2}|[0-9]{4})" placeholder="JJ/MM/AA ou JJ/MM/AAAA" required>
+                <button id="opening-submit" type="submit">Ouvrir le cadeau</button>
+                <p id="opening-feedback" class="opening-feedback" aria-live="polite"></p>
+            </form>
+            <p class="opening-signoff">Avec tout mon amour ❤️</p>
+        </div>
+    </section>
+
+    <main id="calendar-page" class="container hidden">
+
+        <header class="hero">
+            <p class="eyebrow">Calendrier de l'amour</p>
+
+            <h1>24 jours<br>pour te dire que<br><em>je t'aime souuu</em></h1>
+
+            <p class="subtitle">
+                Un jour, une surprise... ❤️
+            </p>
+
+            <div class="decoration">✦</div>
+
+            <p id="date-message">Ton calendrier de l'amour</p>
+        </header>
+
+        <section class="calendar-section">
+            <div class="section-heading">
+                <span>LES PETITES SURPRISES</span>
+                <span id="progress">0 / 24</span>
+                <button id="preview-toggle" class="preview-toggle" type="button" aria-pressed="false">Aperçu</button>
+                <button id="preview-opening-replay" class="preview-toggle hidden" type="button">Rejouer l’ouverture</button>
+            </div>
+
+            <div id="calendar" class="calendar-grid"></div>
+        </section>
+
+        <footer>
+            <p>Rien que pour toi, parce que je t'aime souuu ❤️.</p>
+            <span>✦</span>
+        </footer>
+
+    </main>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <button id="close-modal" class="close-button" aria-label="Fermer">×</button>
+            <p id="day-label" class="eyebrow"></p>
+            <h2 id="modal-title"></h2>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
