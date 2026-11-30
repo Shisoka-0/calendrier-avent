@@ -2732,3 +2732,29 @@ footer::before { color:#a77b48; }
   72% { opacity:.2; }
   80%,100% { opacity:0; }
 }
+
+
+/* Palette Noël : le prune du fond passe au bordeaux du coffret CGI. */
+:root {
+  --wine:#84283c;
+  --wine-dark:#581b2b;
+  --pop-coral:#c94256;
+}
+body {
+  background-color:#ead3ce;
+  background-image:
+    radial-gradient(ellipse at 2% 5%,rgba(35,111,78,.72) 0%,transparent 36%),
+    radial-gradient(ellipse at 97% 5%,rgba(184,43,61,.72) 0%,transparent 36%),
+    radial-gradient(ellipse at 48% 82%,rgba(245,214,177,.82) 0%,transparent 42%),
+    linear-gradient(125deg,#d7e7d7 0%,#f7e9e1 49%,#eac9c5 100%);
+}
+.hero {
+  background:linear-gradient(112deg,rgba(18,64,48,.98) 0%,rgba(76,31,45,.98) 54%,rgba(133,34,57,.98) 100%);
+  box-shadow:0 30px 80px rgba(100,30,49,.24),inset 0 1px 0 rgba(255,255,255,.2);
+}
+.opening-screen {
+  background:
+    radial-gradient(ellipse at 10% 12%,rgba(46,125,83,.68),transparent 35%),
+    radial-gradient(ellipse at 90% 86%,rgba(197,57,76,.68),transparent 39%),
+    linear-gradient(125deg,#173e32 0%,#421d2b 57%,#762238 100%);
+}
