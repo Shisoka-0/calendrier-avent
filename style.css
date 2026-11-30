@@ -928,3 +928,40 @@ footer::before {
 .firework-particle { animation-play-state: paused; }
 .opening-screen.is-opening .opening-firework::before,
 .opening-screen.is-opening .firework-particle { animation-play-state: running; }
+
+
+/* Fond coloré et vivant : rose, mauve, pêche et sauge autour de l'écrin. */
+body {
+  background-color: #eadde9;
+  background-image:
+    radial-gradient(ellipse at 50% 24%, rgba(255,250,247,.76) 0%, rgba(255,250,247,.42) 30%, transparent 62%),
+    radial-gradient(ellipse at 4% 12%, rgba(244,158,188,.78) 0%, transparent 37%),
+    radial-gradient(ellipse at 96% 17%, rgba(184,160,222,.72) 0%, transparent 38%),
+    radial-gradient(ellipse at 7% 78%, rgba(245,198,144,.72) 0%, transparent 39%),
+    radial-gradient(ellipse at 95% 82%, rgba(151,204,187,.7) 0%, transparent 41%),
+    linear-gradient(135deg, #f1d8e2 0%, #e6deef 46%, #f4e3cd 100%);
+  background-attachment: fixed;
+}
+body::after {
+  inset: -12%;
+  opacity: .8;
+  background:
+    radial-gradient(ellipse at 16% 21%, rgba(244,132,174,.42) 0%, transparent 33%),
+    radial-gradient(ellipse at 84% 26%, rgba(165,128,219,.34) 0%, transparent 35%),
+    radial-gradient(ellipse at 19% 78%, rgba(248,191,112,.36) 0%, transparent 34%),
+    radial-gradient(ellipse at 88% 82%, rgba(114,190,165,.35) 0%, transparent 36%);
+  filter: blur(28px) saturate(1.15);
+  animation: colored-cloud-drift 24s ease-in-out infinite alternate;
+}
+@keyframes colored-cloud-drift {
+  0% { transform: translate3d(-1.5%, -1%, 0) scale(1); }
+  50% { transform: translate3d(1.2%, 1.4%, 0) scale(1.035); }
+  100% { transform: translate3d(-.4%, 1%, 0) scale(1.015); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::after { animation: none !important; }
+}
+@media (max-width: 650px) {
+  body { background-attachment: scroll; }
+  body::after { inset: -5%; filter: blur(20px) saturate(1.15); }
+}
