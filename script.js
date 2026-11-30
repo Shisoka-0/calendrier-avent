@@ -45,6 +45,7 @@ let activeDay = null;
 const previewAccess = new URLSearchParams(window.location.search).get("apercu") === "1";
 let previewMode = previewAccess;
 let activeGameTimer = null;
+let activeSuccessTimeout = null;
 const configuredDays = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]);
 const previewCompletedDays = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]);
 const previewAnswers = {
@@ -181,13 +182,21 @@ function renderPreMiniGameChoice(day, number) {
 }
 function showSuccess(message, number) {
   const day = calendarDays[number - 1];
-  if (day.successTitle) modalTitle.textContent = day.successTitle;
+  const finalMessage = message ?? day.success ?? day.text ?? "Bravo, tu as trouvé ! ❤️";
+  if (activeGameTimer) { window.clearInterval(activeGameTimer); activeGameTimer = null; }
+  if (activeSuccessTimeout) { window.clearTimeout(activeSuccessTimeout); activeSuccessTimeout = null; }
   if (!previewMode) {
     openedDays.add(number);
     saveProgress();
   }
   renderCalendar();
-  modalBody.innerHTML = `<p>${escapeHTML(message).replace(/\n/g, "<br>")}</p><p class="success-mark" aria-hidden="true">✦</p>`;
+  modalTitle.textContent = "Un cadeau s’ouvre pour toi…";
+  modalBody.innerHTML = `<div class="success-gift-scene" aria-hidden="true"><span class="success-gift-sparkle sparkle-left">✦</span><span class="success-gift-sparkle sparkle-right">✧</span><span class="success-gift-heart">❤️</span><div class="success-gift-box"><span class="success-gift-ribbon ribbon-vertical"></span><span class="success-gift-ribbon ribbon-horizontal"></span><span class="success-gift-lid"><i></i><b></b><em></em></span></div></div><p class="success-gift-caption">Une dernière surprise pour toi…</p>`;
+  activeSuccessTimeout = window.setTimeout(() => {
+    activeSuccessTimeout = null;
+    modalTitle.textContent = day.successTitle || day.title;
+    modalBody.innerHTML = `<p>${escapeHTML(finalMessage).replace(/\n/g, "<br>")}</p><p class="success-mark" aria-hidden="true">✦</p>`;
+  }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1550);
 }
 function showWrongAnswer(day, retry, title = "T'es NUUUULLE 🤬") {
   modalTitle.textContent = title;
@@ -658,6 +667,7 @@ function renderChoice(day, number) {
 }
 function closeModal() {
   if (activeGameTimer) { window.clearInterval(activeGameTimer); activeGameTimer = null; }
+  if (activeSuccessTimeout) { window.clearTimeout(activeSuccessTimeout); activeSuccessTimeout = null; }
   modal.classList.add("hidden");
   activeDay = null;
 }
