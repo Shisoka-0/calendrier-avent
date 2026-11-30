@@ -709,12 +709,14 @@ function resetTeaserFireworks(screen) {
   if (!teaser) return;
   teaser.replaceChildren();
   const bursts = [
-    { x: 16, y: 22, delay: "2.2s", count: 30 },
-    { x: 84, y: 27, delay: "5.8s", count: 34 },
-    { x: 50, y: 17, delay: "9.4s", count: 38 },
-    { x: 18, y: 70, delay: "14.4s", count: 36 },
-    { x: 82, y: 69, delay: "17.3s", count: 42 },
-    { x: 50, y: 42, delay: "19.6s", count: 50 }
+    { x: 16, y: 22, delay: "0.9s", count: 44 },
+    { x: 84, y: 27, delay: "4.0s", count: 48 },
+    { x: 50, y: 17, delay: "7.2s", count: 52 },
+    { x: 18, y: 70, delay: "10.4s", count: 48 },
+    { x: 82, y: 69, delay: "13.5s", count: 52 },
+    { x: 19, y: 25, delay: "16.2s", count: 50 },
+    { x: 81, y: 23, delay: "18.4s", count: 56 },
+    { x: 50, y: 44, delay: "20.1s", count: 60 }
   ];
   const colors = ["#fff4d8", "#f4c76d", "#f0a2b3", "#f8fbf2", "#9ee0bd", "#dfb6ff"];
   bursts.forEach((burst, burstIndex) => {
@@ -726,7 +728,7 @@ function resetTeaserFireworks(screen) {
     for (let i = 0; i < burst.count; i++) {
       const spark = document.createElement("i");
       const angle = Math.PI * 2 * i / burst.count + (burstIndex % 2 ? .11 : 0);
-      const distance = 90 + (i % 5) * 22 + (burstIndex === 5 ? 46 : 0);
+      const distance = 140 + (i % 5) * 34 + (burstIndex >= 6 ? 48 : 0);
       spark.className = "teaser-particle";
       spark.style.setProperty("--particle-x", Math.cos(angle) * distance + "px");
       spark.style.setProperty("--particle-y", Math.sin(angle) * distance + "px");
