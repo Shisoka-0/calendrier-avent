@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6a3041"/>
+      <stop offset="1" stop-color="#35151f"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1d9a7"/>
+      <stop offset="1" stop-color="#b89562"/>
+    </linearGradient>
+  </defs>
+  <rect width="180" height="180" fill="url(#background)"/>
+  <circle cx="90" cy="90" r="73" fill="none" stroke="url(#gold)" stroke-width="1.5" opacity=".7"/>
+  <path d="M90 70c-8-11-26-8-26 6 0 15 26 30 26 30s26-15 26-30c0-14-18-17-26-6Z" fill="url(#gold)"/>
+  <path d="M44 103h92v48H44z" fill="#b86e79"/>
+  <path d="M39 94h102v18H39z" fill="url(#gold)"/>
+  <path d="M82 94h16v57H82z" fill="#542532"/>
+  <path d="M90 94c-20-2-34-9-31-19 3-9 18-4 31 19Zm0 0c20-2 34-9 31-19-3-9-18-4-31 19Z" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="90" cy="96" r="5" fill="#f1d9a7"/>
+  <path d="m36 57 3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Zm107 6 2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z" fill="#f1d9a7" opacity=".85"/>
+</svg>
