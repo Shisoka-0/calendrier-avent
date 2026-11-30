@@ -812,3 +812,113 @@ footer::before {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Feux d'artifice plein écran, lancés uniquement après la bonne réponse. */
+.opening-screen.is-opening::before {
+  background:
+    radial-gradient(circle at 50% 49%, rgba(255,244,214,.92) 0%, rgba(244,194,129,.5) 7%, transparent 20%),
+    radial-gradient(ellipse at 18% 24%, rgba(139,53,95,.82), transparent 49%),
+    radial-gradient(ellipse at 82% 70%, rgba(70,36,113,.75), transparent 46%),
+    radial-gradient(ellipse at 50% 50%, #42162f 0%, #210d21 76%);
+  animation: opening-aurora 18s ease-in-out both;
+}
+.opening-screen.is-opening::after {
+  opacity: 0;
+  background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,235,190,.48) 0deg 1.4deg, transparent 1.4deg 10deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0 7%, transparent 62%);
+  mask-image: radial-gradient(circle, #000 0 7%, transparent 62%);
+  animation: opening-rays 18s ease-in-out both;
+}
+.opening-card { position: relative; z-index: 3; }
+.opening-screen.is-opening .opening-card { z-index: 3; }
+.opening-fireworks {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.opening-firework {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+}
+.opening-firework::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--burst-size);
+  height: var(--burst-size);
+  border: 1px solid rgba(255,235,190,.9);
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(255,226,164,.75), inset 0 0 20px rgba(255,226,164,.24);
+  opacity: 0;
+  transform: translate(-50%,-50%) scale(.02);
+  animation: firework-ring 1.3s cubic-bezier(.12,.62,.2,1) var(--burst-delay) both;
+}
+.firework-particle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--spark-color);
+  box-shadow: 0 0 7px 2px var(--spark-color), 0 0 18px 4px rgba(255,221,157,.68);
+  opacity: 0;
+  transform: translate(-50%,-50%) scale(.08);
+  animation: firework-particle-burst 1.7s cubic-bezier(.12,.68,.22,1) calc(var(--burst-delay) + var(--spark-delay)) both;
+}
+.firework-particle:nth-child(3n) { width: 5px; height: 11px; border-radius: 80%; }
+.firework-particle:nth-child(4n)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  box-shadow: inherit;
+  transform: rotate(90deg);
+}
+@keyframes firework-ring {
+  0% { opacity: 0; transform: translate(-50%,-50%) scale(.02); }
+  20% { opacity: .9; }
+  100% { opacity: 0; transform: translate(-50%,-50%) scale(1); }
+}
+@keyframes firework-particle-burst {
+  0% { opacity: 0; transform: translate(-50%,-50%) rotate(var(--angle)) translateY(0) scale(.08); }
+  18% { opacity: 1; }
+  72% { opacity: .95; }
+  100% { opacity: 0; transform: translate(-50%,-50%) rotate(var(--angle)) translateY(calc(-1 * var(--distance))) scale(.45); }
+}
+@keyframes opening-aurora {
+  0% { opacity: 0; filter: saturate(.8); }
+  5% { opacity: 1; }
+  21% { filter: saturate(1.35) hue-rotate(-8deg); }
+  44% { filter: saturate(1.05) hue-rotate(10deg); }
+  67% { filter: saturate(1.4) hue-rotate(-10deg); }
+  85% { filter: saturate(1.15) hue-rotate(8deg); }
+  100% { opacity: 1; filter: saturate(1.3); }
+}
+@keyframes opening-rays {
+  0%,6% { opacity: 0; transform: scale(.2) rotate(0); }
+  17% { opacity: .68; }
+  36% { opacity: .2; transform: scale(.8) rotate(75deg); }
+  57% { opacity: .74; transform: scale(1.06) rotate(190deg); }
+  73% { opacity: .26; transform: scale(1.15) rotate(270deg); }
+  89% { opacity: .82; transform: scale(1.3) rotate(350deg); }
+  100% { opacity: .44; transform: scale(1.42) rotate(420deg); }
+}
+@media (max-width: 550px) {
+  .opening-firework::before { width: calc(var(--burst-size) * .78); height: calc(var(--burst-size) * .78); }
+  .firework-particle { width: 6px; height: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* L'ouverture de bienvenue demandée dure bien 18 secondes sur chaque appareil. */
+  .opening-screen.is-opening .gift-scene { animation-duration: 18s !important; animation-iteration-count: 1 !important; transition-duration: 2.2s !important; }
+  .opening-screen.is-opening .gift-box,
+  .opening-screen.is-opening .gift-lid { animation-duration: 18s !important; animation-iteration-count: 1 !important; }
+  .opening-screen.is-opening .gift-sparkle { animation-duration: 2.4s !important; animation-iteration-count: infinite !important; }
+}
