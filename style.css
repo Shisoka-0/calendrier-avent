@@ -1805,3 +1805,148 @@ footer::before { color:#a77b48; }
 @media (prefers-reduced-motion: reduce) {
   body::after,.hero::before { animation:none !important; }
 }
+
+
+/* Finitions plus nettes et typographie cohérente, y compris le compte à rebours. */
+.locked-countdown {
+  gap: 7px;
+  max-width: 370px;
+  margin: 22px auto 10px;
+}
+.locked-countdown > div {
+  padding: 14px 5px 11px;
+  border: 1px solid rgba(115,74,67,.2);
+  border-top: 2px solid #347451;
+  border-radius: 4px;
+  background: #fffaf1;
+  color: #482b3d;
+  box-shadow: none;
+}
+.locked-countdown strong {
+  color: #263d33;
+  font-family: 'Syne','DM Sans',sans-serif;
+  font-size: clamp(24px,6vw,32px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.055em;
+  line-height: 1;
+}
+.locked-countdown span {
+  margin-top: 7px;
+  color: #80665a;
+  font-family: 'DM Sans',sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.hero {
+  border-radius: 16px;
+  box-shadow: 0 18px 48px rgba(48,25,42,.2),inset 0 1px 0 rgba(255,255,255,.16);
+}
+.hero::before {
+  background:
+    radial-gradient(circle at 5% 25%,rgba(114,204,145,.38),transparent 34%),
+    radial-gradient(circle at 91% 72%,rgba(247,131,150,.38),transparent 36%);
+  filter: blur(18px);
+}
+.hero::after { display:none; }
+.eyebrow {
+  border-radius: 5px;
+  padding: 8px 13px;
+  box-shadow: none;
+  letter-spacing: 1.8px;
+}
+.calendar-title {
+  border-radius: 11px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16),0 10px 24px rgba(16,23,31,.14);
+}
+.calendar-title::before {
+  content: "NOËL À DEUX · 24 SURPRISES";
+  letter-spacing: 1.5px;
+}
+.calendar-title::after { content: ""; }
+.calendar-title em { margin-top: 6px; }
+.decoration { display:none; }
+.subtitle { margin-top: 18px; }
+#date-message {
+  border-radius: 5px;
+  box-shadow: none;
+}
+#date-message::before,#date-message::after { margin: 0 8px; }
+.calendar-section {
+  border-radius: 15px;
+  box-shadow: 0 18px 46px rgba(62,34,49,.14),inset 0 1px 0 #fff;
+}
+.calendar-section::before { inset:7px; border-radius:10px; }
+.section-heading { gap:8px; margin-bottom:19px; }
+#progress { border-radius:5px; box-shadow:none; }
+.preview-toggle {
+  border-radius:6px;
+  padding:9px 13px;
+  box-shadow:none;
+  transition:background .18s,color .18s,transform .18s;
+}
+.preview-toggle:hover { transform:translateY(-1px); box-shadow:none; }
+.calendar-grid .day {
+  border-radius:8px;
+  box-shadow:0 4px 11px rgba(62,47,45,.08);
+}
+.day::before { display:none; }
+.day::after { display:none; }
+.day.available:hover,.day.available:focus-visible {
+  transform:translateY(-3px);
+  box-shadow:0 10px 18px rgba(75,44,55,.15);
+}
+.day.opened,.day.preview-completed {
+  box-shadow:0 5px 13px rgba(78,36,54,.17);
+}
+.day.preview-answer { border-radius:8px; }
+.modal-content {
+  border-radius:12px;
+  box-shadow:0 20px 58px rgba(35,18,34,.3);
+}
+.close-button {
+  border-radius:5px;
+  box-shadow:none;
+}
+.close-button:hover { transform:none; }
+.game-button,.choice-button,.word-tile {
+  border-radius:6px;
+  box-shadow:0 4px 10px rgba(87,38,58,.14);
+}
+.game-button:hover,.choice-button:hover,.word-tile:hover {
+  transform:translateY(-1px);
+  box-shadow:0 7px 14px rgba(73,43,57,.2);
+}
+.game-form input,.opening-form input { border-radius:6px; }
+.memory-card {
+  border-radius:7px;
+  box-shadow:0 4px 10px rgba(41,58,47,.15);
+}
+.memory-card:hover { transform:translateY(-2px); }
+.word-order-result { border-radius:8px; }
+.word-tile { padding:10px 13px; }
+.scratch-card { border-radius:10px; box-shadow:0 8px 18px rgba(34,44,98,.1); }
+.connect-dots { border-radius:10px; }
+.opening-card {
+  border-radius:14px;
+  box-shadow:0 20px 58px rgba(35,18,34,.32);
+}
+.opening-form button {
+  border-radius:6px;
+  box-shadow:none;
+}
+.opening-form button:hover { transform:translateY(-1px); box-shadow:none; }
+@media (max-width:650px) {
+  .hero { border-radius:12px; }
+  .calendar-title { border-radius:9px; }
+  .calendar-section { border-radius:12px; }
+  .calendar-section::before { border-radius:8px; }
+  .calendar-grid .day { border-radius:7px; }
+  .day.preview-answer { border-radius:7px; }
+  .preview-toggle { padding:8px 10px; }
+  .modal-content { border-radius:10px; }
+  .locked-countdown > div { padding:12px 3px 9px; }
+  .locked-countdown span { font-size:7px; letter-spacing:.6px; }
+}
+
