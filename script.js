@@ -671,6 +671,40 @@ function closeModal() {
   modal.classList.add("hidden");
   activeDay = null;
 }
+function resetOpeningFireworks(screen) {
+  screen.querySelector(".opening-fireworks")?.remove();
+  const layer = document.createElement("div");
+  layer.className = "opening-fireworks";
+  layer.setAttribute("aria-hidden", "true");
+  const bursts = [
+    { x: 16, y: 25, delay: ".55s", count: 18 },
+    { x: 82, y: 31, delay: "3.6s", count: 20 },
+    { x: 49, y: 19, delay: "6.65s", count: 22 },
+    { x: 25, y: 66, delay: "9.7s", count: 18 },
+    { x: 77, y: 69, delay: "12.7s", count: 22 },
+    { x: 50, y: 27, delay: "15.45s", count: 26 }
+  ];
+  const colors = ["#fff4d8", "#f7d58d", "#e7a3a5", "#ffffff", "#d9b8ff"];
+  bursts.forEach((burst, burstIndex) => {
+    const firework = document.createElement("span");
+    firework.className = "opening-firework";
+    firework.style.left = burst.x + "%";
+    firework.style.top = burst.y + "%";
+    firework.style.setProperty("--burst-delay", burst.delay);
+    firework.style.setProperty("--burst-size", (burstIndex === bursts.length - 1 ? 190 : 135 + burstIndex % 3 * 20) + "px");
+    for (let i = 0; i < burst.count; i++) {
+      const spark = document.createElement("i");
+      spark.className = "firework-particle";
+      spark.style.setProperty("--angle", (360 / burst.count * i + (burstIndex % 2 ? 7 : 0)) + "deg");
+      spark.style.setProperty("--distance", (48 + (i % 4) * 13 + (burstIndex === bursts.length - 1 ? 18 : 0)) + "px");
+      spark.style.setProperty("--spark-color", colors[(i + burstIndex) % colors.length]);
+      spark.style.setProperty("--spark-delay", ((i % 4) * 35) + "ms");
+      firework.appendChild(spark);
+    }
+    layer.appendChild(firework);
+  });
+  screen.appendChild(layer);
+}
 function initializeOpeningGate() {
   const screen = document.getElementById("opening-screen");
   const page = document.getElementById("calendar-page");
@@ -678,6 +712,7 @@ function initializeOpeningGate() {
   const input = document.getElementById("opening-answer");
   const feedback = document.getElementById("opening-feedback");
   const submit = document.getElementById("opening-submit");
+  resetOpeningFireworks(screen);
   let alreadyOpened = false;
   try { alreadyOpened = localStorage.getItem(OPENING_STORAGE_KEY) === "true"; } catch { /* Le premier accueil reste disponible sans stockage. */ }
   if (alreadyOpened) {
@@ -710,18 +745,18 @@ function initializeOpeningGate() {
     const giftCenterY = giftBounds.top + giftBounds.height / 2;
     giftScene.style.setProperty("--gift-shift-x", `${window.innerWidth / 2 - giftCenterX}px`);
     giftScene.style.setProperty("--gift-shift-y", `${window.innerHeight / 2 - giftCenterY}px`);
+    resetOpeningFireworks(screen);
     screen.classList.add("is-opening");
-    // Laisse la scène se dérouler jusqu'au bout (~18 secondes), sauf si le
-    // téléphone demande une réduction des animations.
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // La scène reste à l'écran 18 secondes, y compris sur les téléphones
+    // configurés pour réduire les animations.
     window.setTimeout(() => {
       page.classList.remove("hidden");
       page.classList.add("calendar-revealed");
       page.inert = false;
       document.body.classList.remove("opening-active");
-    }, reduceMotion ? 0 : 16900);
-    window.setTimeout(() => screen.classList.add("opening-fade"), reduceMotion ? 0 : 17300);
-    window.setTimeout(() => screen.classList.add("hidden"), reduceMotion ? 50 : 18100);
+    }, 16900);
+    window.setTimeout(() => screen.classList.add("opening-fade"), 17300);
+    window.setTimeout(() => screen.classList.add("hidden"), 18100);
   });
 }
 function replayOpeningWelcome() {
@@ -731,6 +766,7 @@ function replayOpeningWelcome() {
   const giftScene = screen.querySelector(".gift-scene");
   const input = document.getElementById("opening-answer");
   const submit = document.getElementById("opening-submit");
+  resetOpeningFireworks(screen);
   screen.classList.remove("hidden", "is-opening", "opening-fade");
   page.classList.remove("calendar-revealed");
   giftScene.style.removeProperty("--gift-shift-x");
