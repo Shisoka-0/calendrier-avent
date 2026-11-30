@@ -104,7 +104,7 @@ function renderCalendar() {
     button.setAttribute("aria-label", `Jour ${number}${isLocked ? ", pas encore disponible" : ""}${previewAnswer ? `, réponse en aperçu : ${previewAnswer}` : ""}`);
     button.setAttribute("aria-disabled", String(isLocked));
     button.innerHTML = `<span class="day-number">${number}</span>${previewAnswer ? `<span class="day-answer">${escapeHTML(previewAnswer)}</span>` : ""}<span class="day-symbol">${isOpen ? "✦" : isLocked ? "♡" : "✧"}</span>`;
-    button.addEventListener("click", () => { if (!isLocked) openDay(number); });
+    button.addEventListener("click", () => { if (isLocked) showLockedDay(number); else openDay(number); });
     calendar.appendChild(button);
   });
   const count = openedDays.size;
@@ -115,6 +115,37 @@ function renderCalendar() {
   previewButton.textContent = previewMode ? "Quitter l’aperçu" : "Aperçu";
   document.getElementById("preview-opening-replay").classList.toggle("hidden", !previewMode);
   dateMessage.textContent = previewMode ? "Mode aperçu : les 24 cases sont disponibles" : (available ? `Le jour ${available} t'attend avec une surprise…` : "Rendez-vous le 1er décembre pour la première surprise");
+}
+function showLockedDay(number) {
+  if (activeGameTimer) { window.clearInterval(activeGameTimer); activeGameTimer = null; }
+  const now = new Date();
+  const unlockTime = new Date(now.getFullYear(), 11, number, 0, 0, 0, 0);
+  dayLabel.textContent = number === 1 ? "Ouverture le 1er décembre" : `Ouverture le ${number} décembre`;
+  modalTitle.textContent = "Encore un peu de patience ❤️";
+  modal.classList.remove("hidden");
+  modalBody.innerHTML = `<p>Cette surprise s’ouvrira à minuit le ${number} décembre.</p><div class="locked-countdown" role="timer"><div><strong id="countdown-days">00</strong><span>jours</span></div><div><strong id="countdown-hours">00</strong><span>heures</span></div><div><strong id="countdown-minutes">00</strong><span>minutes</span></div><div><strong id="countdown-seconds">00</strong><span>secondes</span></div></div>`;
+  const updateCountdown = () => {
+    const remaining = Math.max(0, unlockTime.getTime() - Date.now());
+    const days = Math.floor(remaining / 86400000);
+    const hours = Math.floor((remaining % 86400000) / 3600000);
+    const minutes = Math.floor((remaining % 3600000) / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+    const values = { "countdown-days": days, "countdown-hours": hours, "countdown-minutes": minutes, "countdown-seconds": seconds };
+    Object.entries(values).forEach(([id, value]) => {
+      const element = document.getElementById(id);
+      if (element) element.textContent = String(value).padStart(2, "0");
+    });
+    if (remaining === 0) {
+      if (activeGameTimer) { window.clearInterval(activeGameTimer); activeGameTimer = null; }
+      renderCalendar();
+      modalTitle.textContent = "C’est le grand jour ! ❤️";
+      modalBody.innerHTML = `<p>La case du ${number} décembre est maintenant disponible.</p><button id="open-unlocked-day" class="game-button" type="button">Ouvrir la case</button>`;
+      document.getElementById("open-unlocked-day").addEventListener("click", () => { closeModal(); openDay(number); });
+    }
+  };
+  updateCountdown();
+  if (unlockTime.getTime() > Date.now()) activeGameTimer = window.setInterval(updateCountdown, 1000);
+  document.getElementById("close-modal").focus();
 }
 function openDay(number) {
   activeDay = number;
