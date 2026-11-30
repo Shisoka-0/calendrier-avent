@@ -922,3 +922,9 @@ footer::before {
   .opening-screen.is-opening .gift-lid { animation-duration: 18s !important; animation-iteration-count: 1 !important; }
   .opening-screen.is-opening .gift-sparkle { animation-duration: 2.4s !important; animation-iteration-count: infinite !important; }
 }
+
+/* Les salves attendent la bonne réponse, puis partent dans la scène d'accueil. */
+.opening-firework::before,
+.firework-particle { animation-play-state: paused; }
+.opening-screen.is-opening .opening-firework::before,
+.opening-screen.is-opening .firework-particle { animation-play-state: running; }
