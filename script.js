@@ -684,7 +684,7 @@ function resetOpeningFireworks(screen) {
     { x: 77, y: 69, delay: "12.7s", count: 22 },
     { x: 50, y: 27, delay: "15.45s", count: 26 }
   ];
-  const colors = ["#fff4d8", "#f7d58d", "#e7a3a5", "#ffffff", "#d9b8ff"];
+  const colors = ["#fff1c8", "#f4c76d", "#f0a2b3", "#f8fbf2", "#9ee0bd"];
   bursts.forEach((burst, burstIndex) => {
     const firework = document.createElement("span");
     firework.className = "opening-firework";
