@@ -217,6 +217,25 @@ footer span {
 .locked-countdown > div { padding: 12px 4px 9px; border: 1px solid rgba(184,149,98,.45); background: var(--cream); color: var(--wine); }
 .locked-countdown strong { display: block; font-family: 'Cormorant Garamond',serif; font-size: clamp(24px,7vw,34px); font-weight: 500; line-height: 1; }
 .locked-countdown span { display: block; margin-top: 6px; color: #806b6c; font-size: 8px; letter-spacing: .6px; text-transform: uppercase; }
+.success-gift-scene { position: relative; display: grid; width: 190px; height: 165px; margin: 0 auto 4px; place-items: end center; }
+.success-gift-box { position: relative; width: 118px; height: 77px; margin-bottom: 15px; border: 1px solid #9a6d4e; background: linear-gradient(130deg,#c98082,#a94f65); box-shadow: 0 12px 22px rgba(84,37,50,.17); animation: success-gift-bounce .65s ease-in-out .15s both; }
+.success-gift-ribbon { position: absolute; z-index: 1; display: block; background: linear-gradient(90deg,#f0d49f,#c49a5b,#f5ddb0); }
+.success-gift-ribbon.ribbon-vertical { top: 0; bottom: 0; left: 50px; width: 16px; }
+.success-gift-ribbon.ribbon-horizontal { top: 28px; right: 0; left: 0; height: 13px; }
+.success-gift-lid { position: absolute; z-index: 3; top: -10px; left: -8px; width: 134px; height: 22px; border: 1px solid #9a6d4e; background: linear-gradient(90deg,#d9988d,#bc6a76); transform-origin: 12% 100%; animation: success-gift-lid-open .8s cubic-bezier(.18,.75,.24,1) .45s both; }
+.success-gift-lid i, .success-gift-lid b { position: absolute; bottom: 16px; width: 28px; height: 20px; border: 4px solid #d7b371; border-radius: 80% 80% 10% 80%; }
+.success-gift-lid i { left: 36px; transform: rotate(22deg); }
+.success-gift-lid b { right: 36px; transform: scaleX(-1) rotate(22deg); }
+.success-gift-lid em { position: absolute; top: 8px; left: 59px; width: 11px; height: 11px; border-radius: 50%; background: #d7b371; }
+.success-gift-heart { position: absolute; z-index: 4; top: 19px; color: #a94f65; font-size: 27px; opacity: 0; animation: success-gift-heart-rise .75s ease-out .72s forwards; }
+.success-gift-sparkle { position: absolute; z-index: 4; top: 35px; color: var(--gold); opacity: 0; font-size: 23px; animation: success-gift-sparkle .85s ease-out .65s forwards; }
+.sparkle-left { left: 24px; }
+.sparkle-right { right: 21px; animation-delay: .8s; }
+.success-gift-caption { margin: 0 auto 8px; color: #806b6c; font-family: 'Cormorant Garamond',serif; font-size: 19px; font-style: italic; }
+@keyframes success-gift-bounce { 0%,100% { transform: translateY(0) scale(1); } 35% { transform: translateY(-10px) scale(1.04); } 65% { transform: translateY(1px) scale(.98); } }
+@keyframes success-gift-lid-open { to { opacity: .3; transform: translate(28px,-44px) rotate(24deg); } }
+@keyframes success-gift-heart-rise { 0% { opacity: 0; transform: translateY(14px) scale(.5); } 45% { opacity: 1; } 100% { opacity: 1; transform: translateY(-55px) scale(1.2); } }
+@keyframes success-gift-sparkle { 0% { opacity: 0; transform: scale(.4) translateY(8px); } 35% { opacity: 1; } 100% { opacity: 0; transform: scale(1.5) translateY(-22px); } }
 
 #modal-content {
     font-size: 14px;
@@ -386,4 +405,4 @@ body.opening-active { overflow: hidden; }
 @keyframes opening-copy-away { to { opacity: 0; transform: translateY(-8px); } }
 @keyframes calendar-unveil { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 550px) { .opening-card { padding: 18px 19px 22px; } .gift-scene { height: 135px; transform: scale(.9); transform-origin: center bottom; margin-bottom: -7px; } }
-@media (prefers-reduced-motion: reduce) { .opening-card, .gift-sparkle, .gift-box, .calendar-revealed { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+@media (prefers-reduced-motion: reduce) { .opening-card, .gift-sparkle, .gift-box, .calendar-revealed, .success-gift-box, .success-gift-lid, .success-gift-heart, .success-gift-sparkle { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
