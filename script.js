@@ -42,7 +42,8 @@ const progress = document.getElementById("progress");
 const dateMessage = document.getElementById("date-message");
 let openedDays = loadProgress();
 let activeDay = null;
-let previewMode = false;
+const previewAccess = new URLSearchParams(window.location.search).get("apercu") === "1";
+let previewMode = previewAccess;
 let activeGameTimer = null;
 const configuredDays = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]);
 const previewCompletedDays = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]);
@@ -109,6 +110,7 @@ function renderCalendar() {
   const count = openedDays.size;
   progress.textContent = `${count} / 24`;
   const previewButton = document.getElementById("preview-toggle");
+  previewButton.classList.toggle("hidden", !previewAccess);
   previewButton.setAttribute("aria-pressed", String(previewMode));
   previewButton.textContent = previewMode ? "Quitter l’aperçu" : "Aperçu";
   document.getElementById("preview-opening-replay").classList.toggle("hidden", !previewMode);
