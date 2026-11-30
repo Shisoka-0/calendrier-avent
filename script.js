@@ -38,7 +38,6 @@ const modal = document.getElementById("modal");
 const modalTitle = document.getElementById("modal-title");
 const modalBody = document.getElementById("modal-content");
 const dayLabel = document.getElementById("day-label");
-const progress = document.getElementById("progress");
 const dateMessage = document.getElementById("date-message");
 let openedDays = loadProgress();
 let activeDay = null;
@@ -108,8 +107,6 @@ function renderCalendar() {
     button.addEventListener("click", () => { if (isLocked) showLockedDay(number); else openDay(number); });
     calendar.appendChild(button);
   });
-  const count = openedDays.size;
-  progress.textContent = `${count} / 24`;
   const previewButton = document.getElementById("preview-toggle");
   previewButton.classList.toggle("hidden", !previewAccess);
   previewButton.setAttribute("aria-pressed", String(previewMode));
