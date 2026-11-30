@@ -112,7 +112,7 @@ function renderCalendar() {
   previewButton.setAttribute("aria-pressed", String(previewMode));
   previewButton.textContent = previewMode ? "Quitter l’aperçu" : "Aperçu";
   document.getElementById("preview-opening-replay").classList.toggle("hidden", !previewMode);
-  dateMessage.textContent = previewMode ? "Mode aperçu : les 24 cases sont disponibles" : (available ? `Le jour ${available} t'attend avec une surprise…` : "Rendez-vous le 1er décembre pour la première surprise");
+  dateMessage.textContent = available ? `Rendez-vous le ${available}${available === 1 ? "er" : ""} décembre pour ta surprise du jour ❤️` : "Rendez-vous le 1er décembre pour la première surprise ❤️";
 }
 function showLockedDay(number) {
   if (activeGameTimer) { window.clearInterval(activeGameTimer); activeGameTimer = null; }
