@@ -965,3 +965,151 @@ body::after {
   body { background-attachment: scroll; }
   body::after { inset: -5%; filter: blur(20px) saturate(1.15); }
 }
+
+
+/* Cartouche du titre : double liseré, relief de papier et petites dorures. */
+.calendar-title {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 890px);
+  margin: 0 auto;
+  padding: clamp(42px, 6vw, 58px) clamp(18px, 4vw, 44px) clamp(48px, 6vw, 62px);
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background:
+    linear-gradient(145deg, rgba(255,253,249,.9), rgba(255,249,245,.68)) padding-box,
+    linear-gradient(135deg, #a98252 0%, #f8e6c1 24%, #b89562 50%, #fff1d0 76%, #a98252 100%) border-box;
+  box-shadow:
+    0 0 0 5px rgba(255,253,249,.46),
+    0 0 0 6px rgba(184,149,98,.32),
+    0 18px 48px rgba(84,37,50,.14),
+    inset 0 1px 0 rgba(255,255,255,.96),
+    inset 0 0 0 6px rgba(184,149,98,.075);
+  backdrop-filter: blur(12px);
+  text-shadow: 0 2px 18px rgba(84,37,50,.07);
+}
+.calendar-title::before,
+.calendar-title::after {
+  position: absolute;
+  left: 50%;
+  z-index: 1;
+  color: #a98252;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 9px;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: 0 1px 8px rgba(184,149,98,.25);
+}
+.calendar-title::before {
+  content: "✧  ✦  ✧";
+  top: 16px;
+  transform: translateX(-50%);
+}
+.calendar-title::after {
+  content: "❧  ✦  ❧";
+  bottom: 15px;
+  font-size: 13px;
+  letter-spacing: 6px;
+  transform: translateX(-50%);
+}
+.calendar-title em {
+  margin-top: 12px;
+}
+.hero {
+  padding-top: 40px;
+  padding-bottom: 47px;
+}
+.eyebrow {
+  margin-bottom: 26px;
+  padding: 10px 20px;
+  border-color: rgba(168,130,82,.48);
+  box-shadow: 0 8px 26px rgba(84,37,50,.08), inset 0 1px 0 rgba(255,255,255,.85);
+  color: #806344;
+}
+.subtitle {
+  max-width: 470px;
+  margin: 26px auto 0;
+  color: #725b62;
+  font-size: 13px;
+}
+#date-message {
+  position: relative;
+  margin-top: 2px;
+  padding: 8px 24px 10px;
+  border-bottom: 0;
+  color: #674150;
+}
+#date-message::before,
+#date-message::after {
+  content: "✦";
+  margin: 0 12px;
+  color: #b89562;
+  font-size: 11px;
+}
+.calendar-section {
+  border-color: rgba(168,130,82,.62);
+  box-shadow:
+    0 28px 80px rgba(53,21,31,.14),
+    0 5px 16px rgba(184,149,98,.14),
+    inset 0 0 0 6px rgba(184,149,98,.055),
+    inset 0 1px 0 rgba(255,255,255,.98);
+}
+.calendar-section::before {
+  border-color: rgba(168,130,82,.25);
+}
+.section-heading {
+  min-height: 38px;
+  color: #795b4e;
+  font-weight: 500;
+}
+#progress {
+  min-width: 62px;
+  border-color: rgba(168,130,82,.52);
+  background: linear-gradient(180deg, #fffdfa, #f8eedf);
+  box-shadow: 0 3px 9px rgba(84,37,50,.06), inset 0 1px 0 white;
+}
+.preview-toggle {
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(84,37,50,.09);
+}
+.preview-toggle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(84,37,50,.16);
+}
+.day {
+  border-radius: 11px;
+  box-shadow: 0 9px 20px rgba(84,37,50,.1), inset 0 1px 0 rgba(255,255,255,.96);
+}
+.day::before { inset: 6px; border-radius: 7px; }
+.day.opened, .day.preview-completed {
+  background: linear-gradient(145deg, #673243, #45202e);
+  box-shadow: 0 9px 24px rgba(53,21,31,.22), inset 0 1px 0 rgba(255,255,255,.14);
+}
+.day.opened::before, .day.preview-completed::before {
+  border-color: rgba(240,211,157,.38);
+}
+footer {
+  color: #725b62;
+  font-size: 20px;
+}
+@media (max-width: 650px) {
+  .hero { padding: 27px 9px 37px; }
+  .eyebrow { margin-bottom: 22px; }
+  .calendar-title {
+    padding: 42px 15px 49px;
+    border-radius: 16px;
+    box-shadow:
+      0 0 0 3px rgba(255,253,249,.44),
+      0 0 0 4px rgba(184,149,98,.3),
+      0 14px 32px rgba(84,37,50,.13),
+      inset 0 0 0 5px rgba(184,149,98,.07);
+  }
+  .calendar-title::before { top: 14px; font-size: 13px; }
+  .calendar-title::after { bottom: 14px; font-size: 11px; }
+  .calendar-title em { margin-top: 8px; }
+  .calendar-section { border-radius: 17px; }
+  .day { border-radius: 8px; }
+  .day::before { inset: 5px; border-radius: 5px; }
+}
