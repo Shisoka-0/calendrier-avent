@@ -711,14 +711,17 @@ function initializeOpeningGate() {
     giftScene.style.setProperty("--gift-shift-x", `${window.innerWidth / 2 - giftCenterX}px`);
     giftScene.style.setProperty("--gift-shift-y", `${window.innerHeight / 2 - giftCenterY}px`);
     screen.classList.add("is-opening");
+    // Laisse la scène se dérouler jusqu'au bout (~18 secondes), sauf si le
+    // téléphone demande une réduction des animations.
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.setTimeout(() => {
       page.classList.remove("hidden");
       page.classList.add("calendar-revealed");
       page.inert = false;
-      screen.classList.add("opening-fade");
       document.body.classList.remove("opening-active");
-    }, 1350);
-    window.setTimeout(() => screen.classList.add("hidden"), 2150);
+    }, reduceMotion ? 0 : 16900);
+    window.setTimeout(() => screen.classList.add("opening-fade"), reduceMotion ? 0 : 17300);
+    window.setTimeout(() => screen.classList.add("hidden"), reduceMotion ? 50 : 18100);
   });
 }
 function replayOpeningWelcome() {
