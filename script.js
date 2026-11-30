@@ -789,8 +789,8 @@ function initializeOpeningGate() {
       page.inert = false;
       document.body.classList.remove("opening-active");
     }, 22000);
-    window.setTimeout(() => screen.classList.add("opening-fade"), 14700);
-    window.setTimeout(() => screen.classList.add("hidden"), 15500);
+    window.setTimeout(() => screen.classList.add("opening-fade"), 21200);
+    window.setTimeout(() => screen.classList.add("hidden"), 22000);
   });
 }
 function replayOpeningWelcome() {
