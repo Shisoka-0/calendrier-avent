@@ -2182,3 +2182,61 @@ footer::before { color:#a77b48; }
   .opening-screen.is-opening .portal-ring { animation-duration:15s !important; animation-iteration-count:1 !important; }
   .opening-screen.is-opening .gift-sparkle { animation-duration:1.8s !important; animation-iteration-count:infinite !important; }
 }
+
+
+/* Le message de date devient l’unique repère au-dessus des cases. */
+.section-heading {
+  justify-content: flex-start;
+  align-items: center;
+  min-height: 36px;
+  margin-bottom: 20px;
+}
+.section-heading #date-message {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0 auto 0 0;
+  padding: 7px 0 7px 12px;
+  border: 0;
+  border-left: 3px solid #c99d5a;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #594146;
+  font-family: 'DM Sans',sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+.section-heading #date-message::before,
+.section-heading #date-message::after { display:none; }
+.calendar-title {
+  max-width: 900px;
+  font-size: clamp(52px,9vw,100px);
+  letter-spacing: -.075em;
+  line-height: .96;
+}
+.calendar-title::before { content:"NOËL À DEUX"; }
+.calendar-title::after { content:""; }
+.calendar-title em { display:none; }
+.subtitle {
+  max-width: 680px;
+  margin-top: 21px;
+  color: rgba(255,248,238,.88);
+  font-size: clamp(13px,1.8vw,16px);
+  font-weight: 500;
+  letter-spacing: .3px;
+  line-height: 1.5;
+}
+@media (max-width:650px) {
+  .calendar-title { font-size:clamp(43px,11vw,66px); line-height:1; }
+  .subtitle { max-width:360px; margin-top:16px; font-size:13px; }
+  .section-heading { justify-content:center; gap:7px; }
+  .section-heading #date-message { flex-basis:100%; margin:0; padding:8px 0; border-left:0; border-bottom:1px solid rgba(201,157,90,.32); text-align:center; }
+}
+
+.calendar-title { padding:34px clamp(20px,4vw,48px); }
+.calendar-title::before { content:""; }
+@media (max-width:650px) {
+  .calendar-title { padding:25px 12px; }
+}
