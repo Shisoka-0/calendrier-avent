@@ -58,6 +58,8 @@ h1 em {
     font-weight: 400;
 }
 
+.calendar-title { font-size: clamp(40px, 7vw, 72px); line-height: .96; }
+
 .subtitle {
     margin-top: 30px;
     font-size: 12px;
