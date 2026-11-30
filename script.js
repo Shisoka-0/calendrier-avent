@@ -677,12 +677,13 @@ function resetOpeningFireworks(screen) {
   layer.className = "opening-fireworks";
   layer.setAttribute("aria-hidden", "true");
   const bursts = [
-    { x: 16, y: 25, delay: ".55s", count: 18 },
-    { x: 82, y: 31, delay: "3.6s", count: 20 },
-    { x: 49, y: 19, delay: "6.65s", count: 22 },
-    { x: 25, y: 66, delay: "9.7s", count: 18 },
-    { x: 77, y: 69, delay: "12.7s", count: 22 },
-    { x: 50, y: 27, delay: "15.45s", count: 26 }
+    { x: 15, y: 23, delay: ".35s", count: 22 },
+    { x: 84, y: 30, delay: "2.45s", count: 24 },
+    { x: 50, y: 17, delay: "4.55s", count: 26 },
+    { x: 22, y: 65, delay: "6.65s", count: 22 },
+    { x: 78, y: 70, delay: "8.75s", count: 24 },
+    { x: 31, y: 20, delay: "10.85s", count: 26 },
+    { x: 70, y: 24, delay: "12.8s", count: 30 }
   ];
   const colors = ["#fff1c8", "#f4c76d", "#f0a2b3", "#f8fbf2", "#9ee0bd"];
   bursts.forEach((burst, burstIndex) => {
@@ -691,12 +692,12 @@ function resetOpeningFireworks(screen) {
     firework.style.left = burst.x + "%";
     firework.style.top = burst.y + "%";
     firework.style.setProperty("--burst-delay", burst.delay);
-    firework.style.setProperty("--burst-size", (burstIndex === bursts.length - 1 ? 190 : 135 + burstIndex % 3 * 20) + "px");
+    firework.style.setProperty("--burst-size", (burstIndex === bursts.length - 1 ? 270 : 185 + burstIndex % 3 * 22) + "px");
     for (let i = 0; i < burst.count; i++) {
       const spark = document.createElement("i");
       spark.className = "firework-particle";
       spark.style.setProperty("--angle", (360 / burst.count * i + (burstIndex % 2 ? 7 : 0)) + "deg");
-      spark.style.setProperty("--distance", (48 + (i % 4) * 13 + (burstIndex === bursts.length - 1 ? 18 : 0)) + "px");
+      spark.style.setProperty("--distance", (76 + (i % 4) * 18 + (burstIndex === bursts.length - 1 ? 30 : 0)) + "px");
       spark.style.setProperty("--spark-color", colors[(i + burstIndex) % colors.length]);
       spark.style.setProperty("--spark-delay", ((i % 4) * 35) + "ms");
       firework.appendChild(spark);
@@ -747,16 +748,15 @@ function initializeOpeningGate() {
     giftScene.style.setProperty("--gift-shift-y", `${window.innerHeight / 2 - giftCenterY}px`);
     resetOpeningFireworks(screen);
     screen.classList.add("is-opening");
-    // La scène reste à l'écran 18 secondes, y compris sur les téléphones
-    // configurés pour réduire les animations.
+    // La scène 3D complète dure environ 15 secondes sur tous les appareils.
     window.setTimeout(() => {
       page.classList.remove("hidden");
       page.classList.add("calendar-revealed");
       page.inert = false;
       document.body.classList.remove("opening-active");
-    }, 16900);
-    window.setTimeout(() => screen.classList.add("opening-fade"), 17300);
-    window.setTimeout(() => screen.classList.add("hidden"), 18100);
+    }, 14500);
+    window.setTimeout(() => screen.classList.add("opening-fade"), 14700);
+    window.setTimeout(() => screen.classList.add("hidden"), 15500);
   });
 }
 function replayOpeningWelcome() {
