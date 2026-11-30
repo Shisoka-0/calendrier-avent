@@ -702,6 +702,41 @@ function resetOpeningFireworks(screen) {
     layer.appendChild(firework);
   });
   screen.appendChild(layer);
+  resetTeaserFireworks(screen);
+}
+function resetTeaserFireworks(screen) {
+  const teaser = screen.querySelector(".teaser-fireworks");
+  if (!teaser) return;
+  teaser.replaceChildren();
+  const bursts = [
+    { x: 16, y: 22, delay: "2.2s", count: 30 },
+    { x: 84, y: 27, delay: "5.8s", count: 34 },
+    { x: 50, y: 17, delay: "9.4s", count: 38 },
+    { x: 18, y: 70, delay: "14.4s", count: 36 },
+    { x: 82, y: 69, delay: "17.3s", count: 42 },
+    { x: 50, y: 42, delay: "19.6s", count: 50 }
+  ];
+  const colors = ["#fff4d8", "#f4c76d", "#f0a2b3", "#f8fbf2", "#9ee0bd", "#dfb6ff"];
+  bursts.forEach((burst, burstIndex) => {
+    const group = document.createElement("span");
+    group.className = "teaser-burst";
+    group.style.setProperty("--burst-x", burst.x + "%");
+    group.style.setProperty("--burst-y", burst.y + "%");
+    group.style.setProperty("--burst-delay", burst.delay);
+    for (let i = 0; i < burst.count; i++) {
+      const spark = document.createElement("i");
+      const angle = Math.PI * 2 * i / burst.count + (burstIndex % 2 ? .11 : 0);
+      const distance = 90 + (i % 5) * 22 + (burstIndex === 5 ? 46 : 0);
+      spark.className = "teaser-particle";
+      spark.style.setProperty("--particle-x", Math.cos(angle) * distance + "px");
+      spark.style.setProperty("--particle-y", Math.sin(angle) * distance + "px");
+      spark.style.setProperty("--particle-z", ((i % 7) - 3) * 24 + "px");
+      spark.style.setProperty("--spark-color", colors[(i + burstIndex) % colors.length]);
+      spark.style.setProperty("--particle-delay", (i % 4) * 24 + "ms");
+      group.appendChild(spark);
+    }
+    teaser.appendChild(group);
+  });
 }
 function initializeOpeningGate() {
   const screen = document.getElementById("opening-screen");
@@ -745,13 +780,13 @@ function initializeOpeningGate() {
     giftScene.style.setProperty("--gift-shift-y", `${window.innerHeight / 2 - giftCenterY}px`);
     resetOpeningFireworks(screen);
     screen.classList.add("is-opening");
-    // La scène 3D complète dure environ 15 secondes sur tous les appareils.
+    // Le teaser cinématographique dure environ 22 secondes, puis le calendrier apparaît.
     window.setTimeout(() => {
       page.classList.remove("hidden");
       page.classList.add("calendar-revealed");
       page.inert = false;
       document.body.classList.remove("opening-active");
-    }, 14500);
+    }, 22000);
     window.setTimeout(() => screen.classList.add("opening-fade"), 14700);
     window.setTimeout(() => screen.classList.add("hidden"), 15500);
   });
