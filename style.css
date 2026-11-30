@@ -2460,10 +2460,14 @@ footer::before { color:#a77b48; }
 @media (max-width:650px) {
   .opening-teaser { perspective:780px; }
   .teaser-art img {
-    inset:11svh 0 auto;
-    height:78svh;
-    object-fit:contain;
-    transform:scale(1.12);
+    top:17svh;
+    right:auto;
+    left:50%;
+    width:auto;
+    max-width:none;
+    height:66svh;
+    object-fit:cover;
+    transform:translateX(-50%) scale(1.12);
   }
   .teaser-atmosphere {
     background:
