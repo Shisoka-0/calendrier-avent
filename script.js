@@ -697,7 +697,7 @@ function resetOpeningFireworks(screen) {
       const spark = document.createElement("i");
       spark.className = "firework-particle";
       spark.style.setProperty("--angle", (360 / burst.count * i + (burstIndex % 2 ? 7 : 0)) + "deg");
-      spark.style.setProperty("--distance", (76 + (i % 4) * 18 + (burstIndex === bursts.length - 1 ? 30 : 0)) + "px");
+      spark.style.setProperty("--distance", -(76 + (i % 4) * 18 + (burstIndex === bursts.length - 1 ? 30 : 0)) + "px");
       spark.style.setProperty("--spark-color", colors[(i + burstIndex) % colors.length]);
       spark.style.setProperty("--spark-delay", ((i % 4) * 35) + "ms");
       firework.appendChild(spark);
