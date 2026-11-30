@@ -27,7 +27,7 @@ const calendarDays = [
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Je suis une boisson avec des petits bouts dedans d'un gros fruit orange à l'intérieur 🥤", answer: "Mogu mogu melon", exact: true, success: "Maintenant trouve-le", miniGame: { kind: "sequence", sequence: ["🍈", "🥤", "⭐", "💚", "🍈", "✨", "🥤", "💚", "🌟", "🍈"] } },
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Quelle est la taille exacte de mon engin quand il est en marche ?", answer: "17", exact: true, answerType: "measureSlider", sliderMin: 0, sliderMax: 30, sliderUnit: "cm", followupPrompt: "Je vais te faire du bien et te donner une peau magnifiquement douce mais à quel endroit ? 🎭", followupAnswers: ["Visage", "Le visage"], success: "Maintenant trouve-le" },
   { title: "Retrouve les paires", successTitle: "Bravo souuu ! ❤️", type: "memory", prompt: "Retourne les cartes et retrouve les huit paires.", cards: ["🎁", "❄️", "⭐", "☃️", "🧣", "🕯️", "🎄", "🍪", "🎁", "❄️", "⭐", "☃️", "🧣", "🕯️", "🎄", "🍪"], riddlePrompt: "Qu'as-tu eu en case 14 ?", acceptedAnswers: ["Kinder Joy", "Kinder joy"], success: "Maintenant trouve-le" },
-  { title: "Joyeux Noël ❤️", type: "message", text: "[Écris ici ta surprise finale, ta déclaration ou le lien vers ton cadeau.]", miniGame: { kind: "hold", durationMs: 2000 } }
+  { title: "Joyeux Noël ❤️", type: "message", text: "24 petites cases pour te faire plaisir mon zamoureuse ❤️", miniGame: { kind: "hold", durationMs: 2000 } }
 ];
 
 const STORAGE_KEY = "calendrier-avent-progression-v1";
