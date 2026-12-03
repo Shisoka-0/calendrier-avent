@@ -406,7 +406,7 @@ function renderMeasurementFollowup(day, number) {
   });
 }
 function renderRiddleChoice(day, number) {
-  if (openedDays.has(number)) return showSuccess(day.success || "Bravo !", number);
+  if (openedDays.has(number) && !(number === 3 && previewMode)) return showSuccess(day.success || "Bravo !", number);
   modalBody.innerHTML = `<p>${escapeHTML(day.prompt)}</p><form id="answer-form" class="game-form"><label for="answer-input">Ta réponse</label><input id="answer-input" name="answer" type="text" autocomplete="off" required><button class="game-button" type="submit">Valider</button></form><p id="game-feedback" class="game-feedback" aria-live="polite"></p>`;
   document.getElementById("answer-form").addEventListener("submit", event => {
     event.preventDefault();
