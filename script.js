@@ -6,7 +6,7 @@
 const calendarDays = [
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Quelle est ta boisson préférée ? 🥤", answer: "Fanta fruit du dragon", exact: true, success: "Maintenant trouve-le", miniGame: { kind: "sequence", sequence: ["🍊", "🥤", "✨", "❤️", "🍊", "🌟", "💖", "✨"] } },
   { title: "Retrouve les paires", successTitle: "Bravo souuu ! ❤️", type: "memory", dotPuzzle: true, prompt: "Retourne les cartes et retrouve les huit paires.", cards: ["💌", "🎄", "☕", "🌹", "🎁", "✨", "🕯️", "💖", "💌", "🎄", "☕", "🌹", "🎁", "✨", "🕯️", "💖"], dotPrompt: "Relie les points dans l’ordre pour découvrir la forme.", shapeQuestion: "Quelle forme as-tu reliée ?", shapeAnswer: "Blender", success: "Maintenant trouve-le" },
-  { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddleChoice", prompt: "Je peux être décorative ou d'allumage", answer: "Bougie", exact: true, choicePrompt: "Quelle est ma représentation de Noël préférée ?", options: ["Renne", "Bonhomme de neige", "Père Noël"], correct: 1, success: "Maintenant trouve-le" },
+  { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddleChoice", prompt: "Je peux être décorative ou d'allumage", answer: "Bougie", exact: true, choicePrompt: "Quelle est ma représentation de Noël préférée ?", options: ["Renne", "Bonhomme de neige", "Père Noël"], correct: 1, success: "Maintenant trouve-le", miniGame: { kind: "blowCandles" } },
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Je vais te faire du bien et te donner une peau magnifiquement douce mais à quel endroit ? 🎭", answer: "Visage", acceptedAnswers: ["Visage", "Le visage"], exact: true, scratchAfterAnswer: true, scratchTitle: "Une dernière surprise", scratchPrompt: "Gratte la carte pour découvrir ton message.", revealText: "Maintenant trouve-le", success: "Maintenant trouve-le" },
   { title: "Remets les mots en ordre", retryTitle: "Dommage... Réessaye ❤️", successTitle: "Bravo souuu ! ❤️", type: "wordOrderRiddle", prompt: "Remets les mots dans le bon ordre.", words: ["Olympe", "On", "Mont", "s'est", "la", "embrassés", "fois", "première", "au", "pour"], solution: ["On", "s'est", "embrassés", "pour", "la", "première", "fois", "au", "Mont", "Olympe"], riddlePrompt: "Quelle forme ont tes bonbons préférés ?", riddleAnswer: "Tubes", success: "Maintenant trouve-le" },
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Je suis une boisson avec des petits bouts dedans d'un de tes fruits préférés 🥤", answer: "Mogu mogu mangue", exact: true, success: "Maintenant trouve-le", miniGame: { kind: "heartTap", taps: 25, seconds: 3 } },
@@ -204,7 +204,7 @@ function showWrongAnswer(day, retry, title = "T'es NUUUULLE 🤬") {
   });
 }
 function renderMiniGame(day, number) {
-  if (openedDays.has(number)) return showSuccess(day.success, number);
+  if (openedDays.has(number) && !(number === 3 && previewMode)) return showSuccess(day.success, number);
   const kind = day.miniGame.kind;
   if (kind === "sequence") renderTapSequence(day, number);
   else if (kind === "heartTap") renderHeartTap(day, number);
@@ -212,6 +212,39 @@ function renderMiniGame(day, number) {
   else if (kind === "swipe") renderSwipeMiniGame(day, number);
   else if (kind === "stopMarker") renderStopMarkerGame(day, number);
   else if (kind === "hold") renderHoldGame(day, number);
+  else if (kind === "blowCandles") renderBlowCandles(day, number);
+}
+function renderBlowCandles(day, number) {
+  modalTitle.textContent = "Souffle les bougies";
+  modalBody.innerHTML = `<p>Fais glisser ton doigt de gauche à droite pour souffler les cinq flammes ✨</p><div id="candle-sweep" class="candle-game-area" role="button" tabindex="0" aria-label="Glisse de gauche à droite sur les cinq bougies"><div class="candle-row">${Array.from({ length: 5 }, (_, index) => `<span class="candle-item" aria-hidden="true"><i class="candle-flame" style="--flame-index:${index}">✦</i><b>🕯️</b></span>`).join("")}</div><span class="candle-sweep-hint">Glisse ici pour souffler</span></div><p id="candle-feedback" class="game-feedback" aria-live="polite">Prête ? À toi de souffler !</p>`;
+  const area = document.getElementById("candle-sweep");
+  let start = null;
+  let finished = false;
+  const blowOut = () => {
+    if (finished) return;
+    finished = true;
+    area.classList.add("candles-blown");
+    area.setAttribute("aria-label", "Les cinq flammes sont soufflées");
+    document.getElementById("candle-feedback").textContent = "Les bougies sont soufflées ! ✨";
+    window.setTimeout(() => continueToDayContent(day, number), 850);
+  };
+  area.addEventListener("pointerdown", event => {
+    if (finished) return;
+    start = { x: event.clientX, y: event.clientY };
+    area.setPointerCapture(event.pointerId);
+  });
+  area.addEventListener("pointerup", event => {
+    if (!start || finished) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    start = null;
+    if (dx > Math.max(70, area.clientWidth * 0.42) && dx > Math.abs(dy) * 1.2) blowOut();
+    else document.getElementById("candle-feedback").textContent = "Balaye bien les flammes de gauche à droite ✨";
+  });
+  area.addEventListener("pointercancel", () => { start = null; });
+  area.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") { event.preventDefault(); blowOut(); }
+  });
 }
 function continueToDayContent(day, number) {
   if (activeGameTimer) { window.clearInterval(activeGameTimer); activeGameTimer = null; }
