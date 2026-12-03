@@ -216,7 +216,7 @@ function renderMiniGame(day, number) {
 }
 function renderBlowCandles(day, number) {
   modalTitle.textContent = "Souffle les bougies";
-  modalBody.innerHTML = `<p>Fais glisser ton doigt de gauche à droite pour souffler les cinq flammes ✨</p><div id="candle-sweep" class="candle-game-area" role="button" tabindex="0" aria-label="Glisse de gauche à droite sur les cinq bougies"><div class="candle-row">${Array.from({ length: 5 }, (_, index) => `<span class="candle-item" aria-hidden="true"><i class="candle-flame" style="--flame-index:${index}">✦</i><b>🕯️</b></span>`).join("")}</div><span class="candle-sweep-hint">Glisse ici pour souffler</span></div><p id="candle-feedback" class="game-feedback" aria-live="polite">Prête ? À toi de souffler !</p>`;
+  modalBody.innerHTML = `<p>Fais glisser ton doigt de gauche à droite pour souffler les cinq flammes ✨</p><div id="candle-sweep" class="candle-game-area" role="button" tabindex="0" aria-label="Glisse de gauche à droite sur les cinq bougies"><div class="candle-row">${Array.from({ length: 5 }, (_, index) => `<span class="candle-item" aria-hidden="true"><i class="candle-flame" style="--flame-index:${index}">🔥</i><b>🕯️</b></span>`).join("")}</div><span class="candle-sweep-hint">Glisse ici pour souffler</span></div><p id="candle-feedback" class="game-feedback" aria-live="polite">Prête ? À toi de souffler !</p>`;
   const area = document.getElementById("candle-sweep");
   let start = null;
   let finished = false;
