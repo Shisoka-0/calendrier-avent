@@ -2779,3 +2779,43 @@ body {
   .subtitle { font-size: 14px; }
   .section-heading #date-message { font-size: 13px; }
 }
+
+/* Mini-jeu tactile de la case 3 : souffler une rangée de bougies. */
+.candle-game-area {
+  display:flex;
+  min-height:190px;
+  margin:20px auto 10px;
+  padding:18px 14px;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:15px;
+  border:1px solid rgba(184,149,98,.48);
+  background:radial-gradient(ellipse at 50% 30%,rgba(255,244,218,.95),var(--cream) 72%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 12px 30px rgba(88,27,43,.08);
+  cursor:grab;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.candle-row { display:flex; width:100%; align-items:flex-end; justify-content:center; gap:clamp(7px,3vw,20px); }
+.candle-item { position:relative; display:inline-grid; place-items:center; font-size:clamp(29px,8vw,42px); }
+.candle-item b { font-weight:400; }
+.candle-flame {
+  position:absolute;
+  top:-17px;
+  left:50%;
+  color:#e7a848;
+  font-size:clamp(15px,4.2vw,21px);
+  text-shadow:0 0 8px rgba(255,185,69,.9),0 0 19px rgba(255,136,51,.55);
+  transform:translateX(-50%);
+  animation:candle-flicker .7s ease-in-out infinite alternate;
+  animation-delay:calc(var(--flame-index) * -120ms);
+  transition:opacity .35s ease,transform .45s ease;
+}
+.candle-sweep-hint { color:var(--wine); font-family:'DM Sans',sans-serif; font-size:12px; font-weight:600; letter-spacing:.03em; }
+.candle-game-area.candles-blown { cursor:default; }
+.candles-blown .candle-flame { opacity:0; transform:translate(-50%,-24px) scale(.25); }
+.candles-blown .candle-item:nth-child(odd) { animation:candle-smoke .7s ease-out both; }
+@keyframes candle-flicker { from { opacity:.74; transform:translateX(-50%) scale(.88) rotate(-5deg); } to { opacity:1; transform:translateX(-50%) scale(1.12) rotate(5deg); } }
+@keyframes candle-smoke { 50% { filter:grayscale(.45); } }
