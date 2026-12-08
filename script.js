@@ -11,8 +11,8 @@ const calendarDays = [
   { title: "Remets les mots en ordre", retryTitle: "Dommage... Réessaye ❤️", successTitle: "Bravo souuu ! ❤️", type: "wordOrderRiddle", prompt: "Remets les mots dans le bon ordre.", words: ["Olympe", "On", "Mont", "s'est", "la", "embrassés", "fois", "première", "au", "pour"], solution: ["On", "s'est", "embrassés", "pour", "la", "première", "fois", "au", "Mont", "Olympe"], riddlePrompt: "Quelle forme ont tes bonbons préférés ?", riddleAnswer: "Tubes", success: "Maintenant trouve-le" },
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Je suis une boisson avec des petits bouts dedans d'un de tes fruits préférés 🥤", answer: "Mogu mogu mangue", exact: true, success: "Maintenant trouve-le", miniGame: { kind: "heartTap", taps: 25, seconds: 3 } },
   { title: "Retrouve les paires", successTitle: "Bravo souuu ! ❤️", type: "memory", prompt: "Retourne les cartes et retrouve les huit paires.", cards: ["🌹", "✨", "💖", "🍓", "🌷", "💌", "🌟", "🦋", "🌹", "✨", "💖", "🍓", "🌷", "💌", "🌟", "🦋"], riddlePrompt: "Je suis une boisson en édition spéciale de la même marque que la boisson de la case 1, trouve le goût 🥤", acceptedAnswers: ["Fanta cerise"], success: "Maintenant trouve-le" },
-  { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Quand l’hiver arrive, je quitte souvent un tiroir pour m’enrouler autour de toi. Je ne ferme aucun manteau, mais je protège l’endroit qui relie ta tête à tes épaules. Qui suis-je ?", answer: "Une écharpe", acceptedAnswers: ["Une écharpe", "Une echarpe", "Echarpe", "Écharpe"], success: "Tu as gagné le droit de me faire faire ce que tu veux pendant 1h ❤️", scratchAfterAnswer: true, scratchTitle: "Une dernière surprise", scratchPrompt: "Gratte la carte pour découvrir ton message.", revealText: "Tu as gagné le droit de me faire faire ce que tu veux pendant 1h ❤️" },
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Je tiens chaud et ton copain en a tout le temps sur lui", answer: "Chaussettes", acceptedAnswers: ["Chaussettes", "Des chaussettes"], success: "Maintenant trouve-le", miniGame: { kind: "swipe", sequence: ["right", "up", "left", "down", "right", "down", "left"] } },
+  { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Quand l’hiver arrive, je quitte souvent un tiroir pour m’enrouler autour de toi. Je ne ferme aucun manteau, mais je protège l’endroit qui relie ta tête à tes épaules. Qui suis-je ?", answer: "Une écharpe", acceptedAnswers: ["Une écharpe", "Une echarpe", "Echarpe", "Écharpe"], success: "Tu as gagné le droit de me faire faire ce que tu veux pendant 1h ❤️", scratchAfterAnswer: true, scratchTitle: "Une dernière surprise", scratchPrompt: "Gratte la carte pour découvrir ton message.", revealText: "Tu as gagné le droit de me faire faire ce que tu veux pendant 1h ❤️" },
   { title: "Remets les mots en ordre", retryTitle: "Dommage... Réessaye ❤️", answerRetryTitle: "Ah.. bah c'est pas ça donc réessaye.. 😅", successTitle: "Bravo souuu ! ❤️", type: "wordOrderRiddle", prompt: "Remets les mots dans le bon ordre.", words: ["Twix", "Nous", "chiens", "adore", "Nouille", "avons", "2", "et", "qu'on", ":", "adoptés"], solution: ["Nous", "avons", "adoptés", "2", "chiens", "qu'on", "adore", ":", "Twix", "et", "Nouille"], riddlePrompt: "Quelle est la chose que tu aimerais que je te fasse pendant 15 minutes ?", riddleAnswer: "Un massage", acceptedAnswers: ["Un massage", "Massage"], success: "Maintenant trouve-le" },
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Je suis une boisson avec des petits bouts dedans d'un fruit rose et exotique 🥤", answer: "Mogu mogu litchi", exact: true, success: "Maintenant trouve-le", miniGame: { kind: "sequence", sequence: ["🌸", "💗", "🥤", "🌸", "🍒", "✨", "💗", "🌙", "💐"] } },
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Je suis pratique au quotidien et extensible", answer: "Elastique", acceptedAnswers: ["Elastique", "Un élastique", "Un elastique", "Élastique"], success: "Maintenant trouve-le", miniGame: { kind: "stopMarker", target: 68, tolerance: 3 } },
@@ -33,6 +33,7 @@ const calendarDays = [
 const STORAGE_KEY = "calendrier-avent-progression-v1";
 const CASE_SWAP_MIGRATION_KEY = "calendrier-avent-cases-7-16-inversees-v1";
 const CASE_SWAP_8_18_MIGRATION_KEY = "calendrier-avent-cases-8-18-inversees-v1";
+const CASE_SWAP_8_9_MIGRATION_KEY = "calendrier-avent-cases-8-9-inversees-v1";
 const OPENING_STORAGE_KEY = "calendrier-avent-premiere-ouverture-v1";
 const CASE_2_COMPLETE_KEY = "calendrier-avent-case-2-beauty-blender-v1";
 const calendar = document.getElementById("calendar");
@@ -57,8 +58,8 @@ const previewAnswers = {
   5: "On s'est embrassés pour la première fois au Mont Olympe → Tubes",
   6: "Mogu mogu mangue",
   7: "Fanta cerise",
-  8: "1h ce que tu veux",
-  9: "Chaussettes / Des chaussettes",
+  8: "Chaussettes / Des chaussettes",
+  9: "1h ce que tu veux",
   10: "Nous avons adoptés 2 chiens qu'on adore : Twix et Nouille → Un massage / Massage",
   11: "Mogu mogu litchi",
   12: "Élastique",
@@ -90,6 +91,12 @@ function loadProgress() {
         parsed.delete(18);
         localStorage.setItem(STORAGE_KEY, JSON.stringify([...parsed]));
         localStorage.setItem(CASE_SWAP_8_18_MIGRATION_KEY, "1");
+      }
+      if (localStorage.getItem(CASE_SWAP_8_9_MIGRATION_KEY) !== "1") {
+        parsed.delete(8);
+        parsed.delete(9);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...parsed]));
+        localStorage.setItem(CASE_SWAP_8_9_MIGRATION_KEY, "1");
       }
     } catch { /* La progression locale reste utilisable même sans accès au stockage. */ }
     return parsed;
