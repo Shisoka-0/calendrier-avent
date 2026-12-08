@@ -10,7 +10,7 @@ const calendarDays = [
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Je vais te faire du bien et te donner une peau magnifiquement douce mais à quel endroit ? 🎭", answer: "Visage", acceptedAnswers: ["Visage", "Le visage"], exact: true, scratchAfterAnswer: true, scratchTitle: "Une dernière surprise", scratchPrompt: "Gratte la carte pour découvrir ton message.", revealText: "Maintenant trouve-le", success: "Maintenant trouve-le" },
   { title: "Remets les mots en ordre", retryTitle: "Dommage... Réessaye ❤️", successTitle: "Bravo souuu ! ❤️", type: "wordOrderRiddle", prompt: "Remets les mots dans le bon ordre.", words: ["Olympe", "On", "Mont", "s'est", "la", "embrassés", "fois", "première", "au", "pour"], solution: ["On", "s'est", "embrassés", "pour", "la", "première", "fois", "au", "Mont", "Olympe"], riddlePrompt: "Quelle forme ont tes bonbons préférés ?", riddleAnswer: "Tubes", success: "Maintenant trouve-le" },
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Je suis une boisson avec des petits bouts dedans d'un de tes fruits préférés 🥤", answer: "Mogu mogu mangue", exact: true, success: "Maintenant trouve-le", miniGame: { kind: "heartTap", taps: 25, seconds: 3 } },
-  { title: "Retrouve les paires", successTitle: "Bravo souuu ! ❤️", type: "memory", prompt: "Retourne les cartes et retrouve les huit paires.", cards: ["🌹", "✨", "💖", "🍓", "🌷", "💌", "🌟", "🦋", "🌹", "✨", "💖", "🍓", "🌷", "💌", "🌟", "🦋"], riddlePrompt: "Je suis une sucrerie souvent accompagnée de mes deux copains, j'ai deux parties et je contiens un jouet", acceptedAnswers: ["Kinder Joy", "Kinder joy"], success: "Maintenant trouve-le" },
+  { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Je suis une boisson en édition spéciale de la même marque que la boisson de la case 1, trouve le goût 🥤", answer: "Fanta cerise", exact: true, success: "Maintenant trouve-le", miniGame: { kind: "heartTap", taps: 55, seconds: 6 } },
   { title: "Retrouve les paires", successTitle: "Bravo souuu ! ❤️", type: "memory", scratchAfterPairs: true, prompt: "Retourne les cartes et retrouve les huit paires.", cards: ["💌", "🌙", "🎀", "🌸", "✨", "💗", "🧸", "⭐", "💌", "🌙", "🎀", "🌸", "✨", "💗", "🧸", "⭐"], scratchTitle: "Une surprise pour toi", scratchPrompt: "Gratte la carte pour découvrir ton cadeau.", revealText: "Tu as gagné le repas de ton choix ce soir ❤️", success: "Tu as gagné le repas de ton choix ce soir ❤️" },
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Je tiens chaud et ton copain en a tout le temps sur lui", answer: "Chaussettes", acceptedAnswers: ["Chaussettes", "Des chaussettes"], success: "Maintenant trouve-le", miniGame: { kind: "swipe", sequence: ["right", "up", "left", "down", "right", "down", "left"] } },
   { title: "Remets les mots en ordre", retryTitle: "Dommage... Réessaye ❤️", answerRetryTitle: "Ah.. bah c'est pas ça donc réessaye.. 😅", successTitle: "Bravo souuu ! ❤️", type: "wordOrderRiddle", prompt: "Remets les mots dans le bon ordre.", words: ["Twix", "Nous", "chiens", "adore", "Nouille", "avons", "2", "et", "qu'on", ":", "adoptés"], solution: ["Nous", "avons", "adoptés", "2", "chiens", "qu'on", "adore", ":", "Twix", "et", "Nouille"], riddlePrompt: "Quelle est la chose que tu aimerais que je te fasse pendant 15 minutes ?", riddleAnswer: "Un massage", acceptedAnswers: ["Un massage", "Massage"], success: "Maintenant trouve-le" },
@@ -19,7 +19,7 @@ const calendarDays = [
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Quelle est mon poids actuel ?", answer: "72", exact: true, answerType: "weightSlider", followupPrompt: "Je vais te faire du bien et te donner une peau magnifiquement douce mais à quel endroit ? 🎭", followupAnswers: ["Pieds", "Les pieds"], success: "Maintenant trouve-le" },
   { title: "Retrouve les paires", successTitle: "Bravo souuu ! ❤️", type: "memory", prompt: "Retourne les cartes et retrouve les huit paires.", cards: ["🎁", "❄️", "⭐", "☃️", "🧣", "🕯️", "🎄", "🍪", "🎁", "❄️", "⭐", "☃️", "🧣", "🕯️", "🎄", "🍪"], riddlePrompt: "Qu'as-tu eu en case 7 ?", acceptedAnswers: ["Kinder Joy", "Kinder joy"], success: "Maintenant trouve-le" },
   { title: "Question du jour", type: "message", text: "Tu as gagné 10 min de massage de la tête ❤️", preMiniGameChoice: { prompt: "Quelle était le nom de mon chat ?", options: ["Clodibulle", "Claudibulle", "Clodibule", "Claudibule"], correct: 0 }, miniGame: { kind: "hold", durationMs: 1500 } },
-  { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Je suis une boisson en édition spéciale de la même marque que la boisson de la case 1, trouve le goût 🥤", answer: "Fanta cerise", exact: true, success: "Maintenant trouve-le", miniGame: { kind: "heartTap", taps: 55, seconds: 6 } },
+  { title: "Retrouve les paires", successTitle: "Bravo souuu ! ❤️", type: "memory", prompt: "Retourne les cartes et retrouve les huit paires.", cards: ["🌹", "✨", "💖", "🍓", "🌷", "💌", "🌟", "🦋", "🌹", "✨", "💖", "🍓", "🌷", "💌", "🌟", "🦋"], riddlePrompt: "Je suis une sucrerie souvent accompagnée de mes deux copains, j'ai deux parties et je contiens un jouet", acceptedAnswers: ["Kinder Joy", "Kinder joy"], success: "Maintenant trouve-le" },
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Je suis tout mignonne et souvent représentée par un ours", answer: "Une peluche", acceptedAnswers: ["Une peluche", "Peluche"], success: "Maintenant trouve-le", miniGame: { kind: "swipe", sequence: ["down", "right", "up", "left", "down", "left", "up", "right", "down", "left"] } },
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Quand l’hiver arrive, je quitte souvent un tiroir pour m’enrouler autour de toi. Je ne ferme aucun manteau, mais je protège l’endroit qui relie ta tête à tes épaules. Qui suis-je ?", answer: "Une écharpe", acceptedAnswers: ["Une écharpe", "Une echarpe", "Echarpe", "Écharpe"], success: "Tu as gagné le droit de me faire faire ce que tu veux pendant 1h ❤️", scratchAfterAnswer: true, scratchTitle: "Une dernière surprise", scratchPrompt: "Gratte la carte pour découvrir ton message.", revealText: "Tu as gagné le droit de me faire faire ce que tu veux pendant 1h ❤️" },
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Je sers à maintenir quelque chose et je suis commune aux crabes et au linge", answer: "Pince", acceptedAnswers: ["Pince", "Une pince"], success: "Maintenant trouve-le", miniGame: { kind: "stopMarker", target: 34, tolerance: 3 } },
@@ -31,6 +31,7 @@ const calendarDays = [
 ];
 
 const STORAGE_KEY = "calendrier-avent-progression-v1";
+const CASE_SWAP_MIGRATION_KEY = "calendrier-avent-cases-7-16-inversees-v1";
 const OPENING_STORAGE_KEY = "calendrier-avent-premiere-ouverture-v1";
 const CASE_2_COMPLETE_KEY = "calendrier-avent-case-2-beauty-blender-v1";
 const calendar = document.getElementById("calendar");
@@ -54,7 +55,7 @@ const previewAnswers = {
   4: "Visage / Le visage",
   5: "On s'est embrassés pour la première fois au Mont Olympe → Tubes",
   6: "Mogu mogu mangue",
-  7: "Kinder Joy / Kinder joy",
+  7: "Fanta cerise",
   8: "Repas",
   9: "Chaussettes / Des chaussettes",
   10: "Nous avons adoptés 2 chiens qu'on adore : Twix et Nouille → Un massage / Massage",
@@ -63,7 +64,7 @@ const previewAnswers = {
   13: "72 kg → Pieds / Les pieds",
   14: "Kinder Joy / Kinder joy",
   15: "Massage tête",
-  16: "Fanta cerise",
+  16: "Kinder Joy / Kinder joy",
   17: "Une peluche / Peluche",
   18: "1h ce que tu veux",
   19: "Pince",
@@ -75,8 +76,16 @@ const previewAnswers = {
 
 function loadProgress() {
   try {
-    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    return new Set(Array.isArray(parsed) ? parsed.filter(n => Number.isInteger(n) && n >= 1 && n <= 24) : []);
+    const parsed = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").filter(n => Number.isInteger(n) && n >= 1 && n <= 24));
+    try {
+      if (localStorage.getItem(CASE_SWAP_MIGRATION_KEY) !== "1") {
+        parsed.delete(7);
+        parsed.delete(16);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...parsed]));
+        localStorage.setItem(CASE_SWAP_MIGRATION_KEY, "1");
+      }
+    } catch { /* La progression locale reste utilisable même sans accès au stockage. */ }
+    return parsed;
   } catch { return new Set(); }
 }
 function saveProgress() {
@@ -204,7 +213,7 @@ function showWrongAnswer(day, retry, title = "T'es NUUUULLE 🤬") {
   });
 }
 function renderMiniGame(day, number) {
-  if (openedDays.has(number) && !(number === 3 && previewMode)) return showSuccess(day.success, number);
+  if (openedDays.has(number) && !previewMode) return showSuccess(day.success, number);
   const kind = day.miniGame.kind;
   if (kind === "sequence") renderTapSequence(day, number);
   else if (kind === "heartTap") renderHeartTap(day, number);
@@ -390,7 +399,7 @@ function renderSliderMiniGame(day, number) {
   });
 }
 function renderRiddle(day, number) {
-  const alreadySolved = openedDays.has(number);
+  const alreadySolved = openedDays.has(number) && !previewMode;
   if (alreadySolved) return showSuccess(day.success || "Bravo, tu as trouvé !", number);
   if (day.answerType === "weightSlider" || day.answerType === "measureSlider") return renderMeasureAnswer(day, number);
   modalBody.innerHTML = `<p>${escapeHTML(day.prompt || "[Écris ton énigme ici.]")}</p><form id="answer-form" class="game-form"><label for="answer-input">Ta réponse</label><input id="answer-input" name="answer" type="text" autocomplete="off" required><button class="game-button" type="submit">Valider</button></form><p id="game-feedback" class="game-feedback" aria-live="polite"></p>${day.hint ? `<button id="hint-button" class="text-button" type="button">Voir un indice</button><p id="hint-text" class="hint-text hidden">${escapeHTML(day.hint)}</p>` : ""}`;
@@ -482,7 +491,7 @@ function renderMemory(day, number) {
   if (day.dotPuzzle) {
     try { if (localStorage.getItem(CASE_2_COMPLETE_KEY) === "1") return showSuccess(day.success, number); }
     catch { /* La partie reste jouable même si le stockage est désactivé. */ }
-  } else if (openedDays.has(number)) return showSuccess(day.success, number);
+  } else if (openedDays.has(number) && !previewMode) return showSuccess(day.success, number);
   const cards = shuffled(day.cards);
   let firstCard = null;
   let matched = 0;
