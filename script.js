@@ -13,11 +13,11 @@ const calendarDays = [
   { title: "Retrouve les paires", successTitle: "Bravo souuu ! ❤️", type: "memory", prompt: "Retourne les cartes et retrouve les huit paires.", cards: ["🌹", "✨", "💖", "🍓", "🌷", "💌", "🌟", "🦋", "🌹", "✨", "💖", "🍓", "🌷", "💌", "🌟", "🦋"], riddlePrompt: "Je suis une boisson en édition spéciale de la même marque que la boisson de la case 1, trouve le goût 🥤", acceptedAnswers: ["Fanta cerise"], success: "Maintenant trouve-le" },
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Je tiens chaud et ton copain en a tout le temps sur lui", answer: "Chaussettes", acceptedAnswers: ["Chaussettes", "Des chaussettes"], success: "Maintenant trouve-le", miniGame: { kind: "swipe", sequence: ["right", "up", "left", "down", "right", "down", "left"] } },
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Quand l’hiver arrive, je quitte souvent un tiroir pour m’enrouler autour de toi. Je ne ferme aucun manteau, mais je protège l’endroit qui relie ta tête à tes épaules. Qui suis-je ?", answer: "Une écharpe", acceptedAnswers: ["Une écharpe", "Une echarpe", "Echarpe", "Écharpe"], success: "Tu as gagné le droit de me faire faire ce que tu veux pendant 1h ❤️", scratchAfterAnswer: true, scratchTitle: "Une dernière surprise", scratchPrompt: "Gratte la carte pour découvrir ton message.", revealText: "Tu as gagné le droit de me faire faire ce que tu veux pendant 1h ❤️" },
-  { title: "Remets les mots en ordre", retryTitle: "Dommage... Réessaye ❤️", answerRetryTitle: "Ah.. bah c'est pas ça donc réessaye.. 😅", successTitle: "Bravo souuu ! ❤️", type: "wordOrderRiddle", prompt: "Remets les mots dans le bon ordre.", words: ["Twix", "Nous", "chiens", "adore", "Nouille", "avons", "2", "et", "qu'on", ":", "adoptés"], solution: ["Nous", "avons", "adoptés", "2", "chiens", "qu'on", "adore", ":", "Twix", "et", "Nouille"], riddlePrompt: "Quelle est la chose que tu aimerais que je te fasse pendant 15 minutes ?", riddleAnswer: "Un massage", acceptedAnswers: ["Un massage", "Massage"], success: "Maintenant trouve-le" },
+  { title: "Retrouve les paires", successTitle: "Bravo souuu ! ❤️", type: "memory", prompt: "Retourne les cartes et retrouve les huit paires.", cards: ["🎁", "❄️", "⭐", "☃️", "🧣", "🕯️", "🎄", "🍪", "🎁", "❄️", "⭐", "☃️", "🧣", "🕯️", "🎄", "🍪"], riddlePrompt: "Qu'as-tu eu en case 7 ?", acceptedAnswers: ["Kinder Joy", "Kinder joy"], success: "Maintenant trouve-le" },
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Je suis une boisson avec des petits bouts dedans d'un fruit rose et exotique 🥤", answer: "Mogu mogu litchi", exact: true, success: "Maintenant trouve-le", miniGame: { kind: "sequence", sequence: ["🌸", "💗", "🥤", "🌸", "🍒", "✨", "💗", "🌙", "💐"] } },
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Je suis pratique au quotidien et extensible", answer: "Elastique", acceptedAnswers: ["Elastique", "Un élastique", "Un elastique", "Élastique"], success: "Maintenant trouve-le", miniGame: { kind: "stopMarker", target: 68, tolerance: 3 } },
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Quelle est mon poids actuel ?", answer: "72", exact: true, answerType: "weightSlider", followupPrompt: "Je vais te faire du bien et te donner une peau magnifiquement douce mais à quel endroit ? 🎭", followupAnswers: ["Pieds", "Les pieds"], success: "Maintenant trouve-le" },
-  { title: "Retrouve les paires", successTitle: "Bravo souuu ! ❤️", type: "memory", prompt: "Retourne les cartes et retrouve les huit paires.", cards: ["🎁", "❄️", "⭐", "☃️", "🧣", "🕯️", "🎄", "🍪", "🎁", "❄️", "⭐", "☃️", "🧣", "🕯️", "🎄", "🍪"], riddlePrompt: "Qu'as-tu eu en case 7 ?", acceptedAnswers: ["Kinder Joy", "Kinder joy"], success: "Maintenant trouve-le" },
+  { title: "Remets les mots en ordre", retryTitle: "Dommage... Réessaye ❤️", answerRetryTitle: "Ah.. bah c'est pas ça donc réessaye.. 😅", successTitle: "Bravo souuu ! ❤️", type: "wordOrderRiddle", prompt: "Remets les mots dans le bon ordre.", words: ["Twix", "Nous", "chiens", "adore", "Nouille", "avons", "2", "et", "qu'on", ":", "adoptés"], solution: ["Nous", "avons", "adoptés", "2", "chiens", "qu'on", "adore", ":", "Twix", "et", "Nouille"], riddlePrompt: "Quelle est la chose que tu aimerais que je te fasse pendant 15 minutes ?", riddleAnswer: "Un massage", acceptedAnswers: ["Un massage", "Massage"], success: "Maintenant trouve-le" },
   { title: "Question du jour", type: "message", text: "Tu as gagné 10 min de massage de la tête ❤️", preMiniGameChoice: { prompt: "Quelle était le nom de mon chat ?", options: ["Clodibulle", "Claudibulle", "Clodibule", "Claudibule"], correct: 0 }, miniGame: { kind: "hold", durationMs: 1500 } },
   { title: "Retrouve les paires", successTitle: "Bravo souuu ! ❤️", type: "memory", prompt: "Retourne les cartes et retrouve les huit paires.", cards: ["🌹", "✨", "💖", "🍓", "🌷", "💌", "🌟", "🦋", "🌹", "✨", "💖", "🍓", "🌷", "💌", "🌟", "🦋"], riddlePrompt: "Je suis une sucrerie souvent accompagnée de mes deux copains, j'ai deux parties et je contiens un jouet", acceptedAnswers: ["Kinder Joy", "Kinder joy"], success: "Maintenant trouve-le" },
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Je suis tout mignonne et souvent représentée par un ours", answer: "Une peluche", acceptedAnswers: ["Une peluche", "Peluche"], success: "Maintenant trouve-le", miniGame: { kind: "swipe", sequence: ["down", "right", "up", "left", "down", "left", "up", "right", "down", "left"] } },
@@ -34,6 +34,7 @@ const STORAGE_KEY = "calendrier-avent-progression-v1";
 const CASE_SWAP_MIGRATION_KEY = "calendrier-avent-cases-7-16-inversees-v1";
 const CASE_SWAP_8_18_MIGRATION_KEY = "calendrier-avent-cases-8-18-inversees-v1";
 const CASE_SWAP_8_9_MIGRATION_KEY = "calendrier-avent-cases-8-9-inversees-v1";
+const CASE_SWAP_10_16_MIGRATION_KEY = "calendrier-avent-cases-10-16-inversees-v1";
 const OPENING_STORAGE_KEY = "calendrier-avent-premiere-ouverture-v1";
 const CASE_2_COMPLETE_KEY = "calendrier-avent-case-2-beauty-blender-v1";
 const calendar = document.getElementById("calendar");
@@ -60,13 +61,13 @@ const previewAnswers = {
   7: "Fanta cerise",
   8: "Chaussettes / Des chaussettes",
   9: "1h ce que tu veux",
-  10: "Nous avons adoptés 2 chiens qu'on adore : Twix et Nouille → Un massage / Massage",
+  10: "Kinder Joy / Kinder joy",
   11: "Mogu mogu litchi",
   12: "Élastique",
   13: "72 kg → Pieds / Les pieds",
   14: "Kinder Joy / Kinder joy",
   15: "Massage tête",
-  16: "Kinder Joy / Kinder joy",
+  16: "Nous avons adoptés 2 chiens qu'on adore : Twix et Nouille → Un massage / Massage",
   17: "Une peluche / Peluche",
   18: "Repas",
   19: "Pince",
@@ -97,6 +98,12 @@ function loadProgress() {
         parsed.delete(9);
         localStorage.setItem(STORAGE_KEY, JSON.stringify([...parsed]));
         localStorage.setItem(CASE_SWAP_8_9_MIGRATION_KEY, "1");
+      }
+      if (localStorage.getItem(CASE_SWAP_10_16_MIGRATION_KEY) !== "1") {
+        parsed.delete(10);
+        parsed.delete(16);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...parsed]));
+        localStorage.setItem(CASE_SWAP_10_16_MIGRATION_KEY, "1");
       }
     } catch { /* La progression locale reste utilisable même sans accès au stockage. */ }
     return parsed;
