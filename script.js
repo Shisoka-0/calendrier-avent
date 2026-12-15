@@ -35,6 +35,7 @@ const CASE_SWAP_MIGRATION_KEY = "calendrier-avent-cases-7-16-inversees-v1";
 const CASE_SWAP_8_18_MIGRATION_KEY = "calendrier-avent-cases-8-18-inversees-v1";
 const CASE_SWAP_8_9_MIGRATION_KEY = "calendrier-avent-cases-8-9-inversees-v1";
 const CASE_SWAP_10_16_MIGRATION_KEY = "calendrier-avent-cases-10-16-inversees-v1";
+const CASE_15_RIDDLE_MIGRATION_KEY = "calendrier-avent-case-15-enigme-kiwi-v1";
 const OPENING_STORAGE_KEY = "calendrier-avent-premiere-ouverture-v1";
 const CASE_2_COMPLETE_KEY = "calendrier-avent-case-2-beauty-blender-v1";
 const calendar = document.getElementById("calendar");
@@ -104,6 +105,11 @@ function loadProgress() {
         parsed.delete(16);
         localStorage.setItem(STORAGE_KEY, JSON.stringify([...parsed]));
         localStorage.setItem(CASE_SWAP_10_16_MIGRATION_KEY, "1");
+      }
+      if (localStorage.getItem(CASE_15_RIDDLE_MIGRATION_KEY) !== "1") {
+        parsed.delete(15);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...parsed]));
+        localStorage.setItem(CASE_15_RIDDLE_MIGRATION_KEY, "1");
       }
     } catch { /* La progression locale reste utilisable même sans accès au stockage. */ }
     return parsed;
