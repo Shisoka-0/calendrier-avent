@@ -73,7 +73,7 @@ const previewAnswers = {
   17: "Une peluche / Peluche",
   18: "Repas",
   19: "Pince",
-  20: "La loutre / Loutre → Nous sommes fiancés depuis le 23 décembre 2025",
+  20: "Tasse → Nous sommes fiancés depuis le 23 décembre 2025",
   21: "Mogu mogu melon",
   22: "17 cm → Visage / Le visage",
   23: "Kinder Joy / Kinder joy"
