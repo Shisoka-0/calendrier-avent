@@ -23,7 +23,7 @@ const calendarDays = [
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Je suis tout mignonne et souvent représentée par un ours", answer: "Une peluche", acceptedAnswers: ["Une peluche", "Peluche"], success: "Maintenant trouve-le", miniGame: { kind: "swipe", sequence: ["down", "right", "up", "left", "down", "left", "up", "right", "down", "left"] } },
   { title: "Retrouve les paires", successTitle: "Bravo souuu ! ❤️", type: "memory", scratchAfterRiddle: true, riddlePrompt: "Je suis une boisson que tu as déjà eu avec un goût de pipi de chat. Qui suis-je ?", acceptedAnswers: ["Fanta cassis"], prompt: "Retourne les cartes et retrouve les huit paires.", cards: ["💌", "🌙", "🎀", "🌸", "✨", "💗", "🧸", "⭐", "💌", "🌙", "🎀", "🌸", "✨", "💗", "🧸", "⭐"], scratchTitle: "Une surprise pour toi", scratchPrompt: "Gratte la carte pour découvrir ton cadeau.", revealText: "Tu as gagné le repas de ton choix ce soir ❤️", success: "Tu as gagné le repas de ton choix ce soir ❤️" },
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Je sers à maintenir quelque chose et je suis commune aux crabes et au linge", answer: "Pince", acceptedAnswers: ["Pince", "Une pince"], success: "Maintenant trouve-le", miniGame: { kind: "stopMarker", target: 34, tolerance: 3 } },
-  { title: "À ton avis ?", wordOrderTitle: "Remets les mots en ordre", retryTitle: "Dommage... Réessaye ❤️", successTitle: "Bravo souuu ! ❤️", type: "riddleWordOrder", prompt: "Quel est mon animal préféré ?", answer: "La loutre", acceptedAnswers: ["La loutre", "Loutre"], exact: true, checkAtEnd: true, orderPrompt: "Remets les mots dans le bon ordre.", words: ["2025", "Nous", "23", "depuis", "fiancés", "le", "décembre", "sommes"], solution: ["Nous", "sommes", "fiancés", "depuis", "le", "23", "décembre", "2025"], success: "Tu dois maintenant trouver ton cadeau ❤️" },
+  { title: "À ton avis ?", wordOrderTitle: "Remets les mots en ordre", retryTitle: "Dommage... Réessaye ❤️", successTitle: "Bravo souuu ! ❤️", type: "riddleWordOrder", prompt: "Je suis la suite de \"pé\" et le début de \"immo\" qui suis-je ?", answer: "Tasse", acceptedAnswers: ["Tasse"], exact: true, checkAtEnd: true, orderPrompt: "Remets les mots dans le bon ordre.", words: ["2025", "Nous", "23", "depuis", "fiancés", "le", "décembre", "sommes"], solution: ["Nous", "sommes", "fiancés", "depuis", "le", "23", "décembre", "2025"], success: "Tu dois maintenant trouver ton cadeau ❤️" },
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Je suis une boisson avec des petits bouts dedans d'un gros fruit orange à l'intérieur 🥤", answer: "Mogu mogu melon", exact: true, success: "Maintenant trouve-le", miniGame: { kind: "sequence", sequence: ["🍈", "🥤", "⭐", "💚", "🍈", "✨", "🥤", "💚", "🌟", "🍈"] } },
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Quelle est la taille exacte de mon engin quand il est en marche ?", answer: "17", exact: true, answerType: "measureSlider", sliderMin: 0, sliderMax: 30, sliderUnit: "cm", followupPrompt: "Je vais te faire du bien et te donner une peau magnifiquement douce mais à quel endroit ? 🎭", followupAnswers: ["Visage", "Le visage"], success: "Maintenant trouve-le" },
   { title: "Retrouve les paires", successTitle: "Bravo souuu ! ❤️", type: "memory", prompt: "Retourne les cartes et retrouve les huit paires.", cards: ["🎁", "❄️", "⭐", "☃️", "🧣", "🕯️", "🎄", "🍪", "🎁", "❄️", "⭐", "☃️", "🧣", "🕯️", "🎄", "🍪"], riddlePrompt: "Qu'as-tu eu en case 14 ?", acceptedAnswers: ["Kinder Joy", "Kinder joy"], success: "Maintenant trouve-le" },
@@ -36,6 +36,7 @@ const CASE_SWAP_8_18_MIGRATION_KEY = "calendrier-avent-cases-8-18-inversees-v1";
 const CASE_SWAP_8_9_MIGRATION_KEY = "calendrier-avent-cases-8-9-inversees-v1";
 const CASE_SWAP_10_16_MIGRATION_KEY = "calendrier-avent-cases-10-16-inversees-v1";
 const CASE_15_RIDDLE_MIGRATION_KEY = "calendrier-avent-case-15-enigme-kiwi-v1";
+const CASE_20_TASSE_MIGRATION_KEY = "calendrier-avent-case-20-tasse-v1";
 const OPENING_STORAGE_KEY = "calendrier-avent-premiere-ouverture-v1";
 const CASE_2_COMPLETE_KEY = "calendrier-avent-case-2-beauty-blender-v1";
 const calendar = document.getElementById("calendar");
@@ -110,6 +111,11 @@ function loadProgress() {
         parsed.delete(15);
         localStorage.setItem(STORAGE_KEY, JSON.stringify([...parsed]));
         localStorage.setItem(CASE_15_RIDDLE_MIGRATION_KEY, "1");
+      }
+      if (localStorage.getItem(CASE_20_TASSE_MIGRATION_KEY) !== "1") {
+        parsed.delete(20);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...parsed]));
+        localStorage.setItem(CASE_20_TASSE_MIGRATION_KEY, "1");
       }
     } catch { /* La progression locale reste utilisable même sans accès au stockage. */ }
     return parsed;
