@@ -27,7 +27,7 @@ const calendarDays = [
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Je suis une boisson avec des petits bouts dedans d'un gros fruit orange à l'intérieur 🥤", answer: "Mogu mogu melon", exact: true, success: "Maintenant trouve-le", miniGame: { kind: "sequence", sequence: ["🍈", "🥤", "⭐", "💚", "🍈", "✨", "🥤", "💚", "🌟", "🍈"] } },
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Quelle est la taille exacte de mon engin quand il est en marche ?", answer: "17", exact: true, answerType: "measureSlider", sliderMin: 0, sliderMax: 30, sliderUnit: "cm", followupPrompt: "Je vais te faire du bien et te donner une peau magnifiquement douce mais à quel endroit ? 🎭", followupAnswers: ["Visage", "Le visage"], success: "Maintenant trouve-le" },
   { title: "Retrouve les paires", successTitle: "Bravo souuu ! ❤️", type: "memory", prompt: "Retourne les cartes et retrouve les huit paires.", cards: ["🎁", "❄️", "⭐", "☃️", "🧣", "🕯️", "🎄", "🍪", "🎁", "❄️", "⭐", "☃️", "🧣", "🕯️", "🎄", "🍪"], riddlePrompt: "JE suis un sorcier à lunettes avec un éclair sur le front", acceptedAnswers: ["Harry Potter"], finalChallenge: true, success: "Maintenant trouve-le" },
-  { title: "Joyeux Noël ❤️", type: "message", text: "24 petites cases pour te faire plaisir mon zamoureuse ❤️", miniGame: { kind: "hold", durationMs: 2000 } }
+  { title: "Joyeux Noël ❤️", type: "riddle", prompt: "Beaucoup de gens m'ont demandé beaucoup de choses, je suis à la fois un cul et une grosse boule. On peut être dans moi quand on est étourdi, et on peut aimer quelqu'un jusqu'à moi puis faire demi-tour.", acceptedAnswers: ["La lune", "Lune"], success: "24 petites cases pour te faire plaisir mon zamoureuse ❤️", miniGame: { kind: "hold", durationMs: 2000 } }
 ];
 
 const STORAGE_KEY = "calendrier-avent-progression-v1";
@@ -38,6 +38,7 @@ const CASE_SWAP_10_16_MIGRATION_KEY = "calendrier-avent-cases-10-16-inversees-v1
 const CASE_15_RIDDLE_MIGRATION_KEY = "calendrier-avent-case-15-enigme-kiwi-v1";
 const CASE_20_TASSE_MIGRATION_KEY = "calendrier-avent-case-20-tasse-v1";
 const CASE_23_HARRY_POTTER_MIGRATION_KEY = "calendrier-avent-case-23-harry-potter-v1";
+const CASE_24_MOON_RIDDLE_MIGRATION_KEY = "calendrier-avent-case-24-lune-v1";
 const OPENING_STORAGE_KEY = "calendrier-avent-premiere-ouverture-v1";
 const CASE_2_COMPLETE_KEY = "calendrier-avent-case-2-beauty-blender-v1";
 const calendar = document.getElementById("calendar");
@@ -77,7 +78,8 @@ const previewAnswers = {
   20: "Tasse → Nous sommes fiancés depuis le 23 décembre 2025",
   21: "Mogu mogu melon",
   22: "17 cm → Visage / Le visage",
-  23: "Harry Potter"
+  23: "Harry Potter",
+  24: "La lune / Lune"
 };
 
 function loadProgress() {
@@ -122,6 +124,11 @@ function loadProgress() {
         parsed.delete(23);
         localStorage.setItem(STORAGE_KEY, JSON.stringify([...parsed]));
         localStorage.setItem(CASE_23_HARRY_POTTER_MIGRATION_KEY, "1");
+      }
+      if (localStorage.getItem(CASE_24_MOON_RIDDLE_MIGRATION_KEY) !== "1") {
+        parsed.delete(24);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...parsed]));
+        localStorage.setItem(CASE_24_MOON_RIDDLE_MIGRATION_KEY, "1");
       }
     } catch { /* La progression locale reste utilisable même sans accès au stockage. */ }
     return parsed;
