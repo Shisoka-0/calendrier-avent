@@ -26,7 +26,7 @@ const calendarDays = [
   { title: "À ton avis ?", wordOrderTitle: "Remets les mots en ordre", retryTitle: "Dommage... Réessaye ❤️", successTitle: "Bravo souuu ! ❤️", type: "riddleWordOrder", prompt: "Je suis la suite de \"pé\" et le début de \"immo\" qui suis-je ?", answer: "Tasse", acceptedAnswers: ["Tasse"], exact: true, checkAtEnd: true, orderPrompt: "Remets les mots dans le bon ordre.", words: ["2025", "Nous", "23", "depuis", "fiancés", "le", "décembre", "sommes"], solution: ["Nous", "sommes", "fiancés", "depuis", "le", "23", "décembre", "2025"], success: "Tu dois maintenant trouver ton cadeau ❤️" },
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Je suis une boisson avec des petits bouts dedans d'un gros fruit orange à l'intérieur 🥤", answer: "Mogu mogu melon", exact: true, success: "Maintenant trouve-le", miniGame: { kind: "sequence", sequence: ["🍈", "🥤", "⭐", "💚", "🍈", "✨", "🥤", "💚", "🌟", "🍈"] } },
   { title: "À ton avis ?", successTitle: "Bravo souuu ! ❤️", type: "riddle", prompt: "Quelle est la taille exacte de mon engin quand il est en marche ?", answer: "17", exact: true, answerType: "measureSlider", sliderMin: 0, sliderMax: 30, sliderUnit: "cm", followupPrompt: "Je vais te faire du bien et te donner une peau magnifiquement douce mais à quel endroit ? 🎭", followupAnswers: ["Visage", "Le visage"], success: "Maintenant trouve-le" },
-  { title: "Retrouve les paires", successTitle: "Bravo souuu ! ❤️", type: "memory", prompt: "Retourne les cartes et retrouve les huit paires.", cards: ["🎁", "❄️", "⭐", "☃️", "🧣", "🕯️", "🎄", "🍪", "🎁", "❄️", "⭐", "☃️", "🧣", "🕯️", "🎄", "🍪"], riddlePrompt: "Qu'as-tu eu en case 14 ?", acceptedAnswers: ["Kinder Joy", "Kinder joy"], success: "Maintenant trouve-le" },
+  { title: "Retrouve les paires", successTitle: "Bravo souuu ! ❤️", type: "memory", prompt: "Retourne les cartes et retrouve les huit paires.", cards: ["🎁", "❄️", "⭐", "☃️", "🧣", "🕯️", "🎄", "🍪", "🎁", "❄️", "⭐", "☃️", "🧣", "🕯️", "🎄", "🍪"], riddlePrompt: "JE suis un sorcier à lunettes avec un éclair sur le front", acceptedAnswers: ["Harry Potter"], finalChallenge: true, success: "Maintenant trouve-le" },
   { title: "Joyeux Noël ❤️", type: "message", text: "24 petites cases pour te faire plaisir mon zamoureuse ❤️", miniGame: { kind: "hold", durationMs: 2000 } }
 ];
 
@@ -37,6 +37,7 @@ const CASE_SWAP_8_9_MIGRATION_KEY = "calendrier-avent-cases-8-9-inversees-v1";
 const CASE_SWAP_10_16_MIGRATION_KEY = "calendrier-avent-cases-10-16-inversees-v1";
 const CASE_15_RIDDLE_MIGRATION_KEY = "calendrier-avent-case-15-enigme-kiwi-v1";
 const CASE_20_TASSE_MIGRATION_KEY = "calendrier-avent-case-20-tasse-v1";
+const CASE_23_HARRY_POTTER_MIGRATION_KEY = "calendrier-avent-case-23-harry-potter-v1";
 const OPENING_STORAGE_KEY = "calendrier-avent-premiere-ouverture-v1";
 const CASE_2_COMPLETE_KEY = "calendrier-avent-case-2-beauty-blender-v1";
 const calendar = document.getElementById("calendar");
@@ -76,7 +77,7 @@ const previewAnswers = {
   20: "Tasse → Nous sommes fiancés depuis le 23 décembre 2025",
   21: "Mogu mogu melon",
   22: "17 cm → Visage / Le visage",
-  23: "Kinder Joy / Kinder joy"
+  23: "Harry Potter"
 };
 
 function loadProgress() {
@@ -116,6 +117,11 @@ function loadProgress() {
         parsed.delete(20);
         localStorage.setItem(STORAGE_KEY, JSON.stringify([...parsed]));
         localStorage.setItem(CASE_20_TASSE_MIGRATION_KEY, "1");
+      }
+      if (localStorage.getItem(CASE_23_HARRY_POTTER_MIGRATION_KEY) !== "1") {
+        parsed.delete(23);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...parsed]));
+        localStorage.setItem(CASE_23_HARRY_POTTER_MIGRATION_KEY, "1");
       }
     } catch { /* La progression locale reste utilisable même sans accès au stockage. */ }
     return parsed;
@@ -573,10 +579,45 @@ function renderMemoryRiddle(day, number) {
     const answer = document.getElementById("memory-riddle-input").value.trim();
     if (day.acceptedAnswers.includes(answer)) {
       if (day.scratchAfterRiddle) renderScratch(day, number);
+      else if (day.finalChallenge) renderCase23FinalChallenge(day, number);
       else showSuccess(day.success, number);
     }
     else showWrongAnswer(day, () => renderMemoryRiddle(day, number));
   });
+}
+function renderCase23FinalChallenge(day, number) {
+  const rounds = [
+    ["🎄", "🧣", "⭐", "💌", "❄️", "🎁", "🌙"],
+    ["💌", "🎁", "🌙", "🧣", "⭐", "🎄", "❄️", "💌", "⭐", "🎁"],
+    ["⭐", "❄️", "🎁", "💌", "🧣", "🌙", "🎄", "⭐", "💌", "🎁", "❄️", "🌙", "🧣"]
+  ];
+  const displayTimes = [6500, 8500, 11000];
+  const symbols = [...new Set(rounds.flat())];
+  let round = 0;
+  const showRound = () => {
+    const sequence = rounds[round];
+    modalTitle.textContent = "Le défi final";
+    modalBody.innerHTML = '<p>Manche ' + (round + 1) + ' sur 3 — retiens ces ' + sequence.length + ' symboles dans l’ordre.</p><div class="sequence-pattern">' + sequence.map(symbol => "<span>" + symbol + "</span>").join("") + '</div><p>La suite va disparaître. Prépare-toi à la reproduire sans erreur.</p>';
+    activeGameTimer = window.setTimeout(() => {
+      activeGameTimer = null;
+      const selected = [];
+      modalBody.innerHTML = '<p>Manche ' + (round + 1) + ' sur 3 — reproduis la suite dans l’ordre.</p><p id="case23-progress" class="game-feedback" aria-live="polite">0 / ' + sequence.length + '</p><div class="mini-symbol-grid">' + symbols.map(symbol => '<button class="mini-symbol-button" type="button" data-case23-symbol="' + escapeHTML(symbol) + '">' + symbol + '</button>').join("") + "</div>";
+      modalBody.querySelectorAll("[data-case23-symbol]").forEach(button => button.addEventListener("click", () => {
+        if (button.dataset.case23Symbol !== sequence[selected.length]) {
+          showWrongAnswer(day, () => renderCase23FinalChallenge(day, number), "Dommage... Réessaye ❤️");
+          return;
+        }
+        selected.push(button.dataset.case23Symbol);
+        document.getElementById("case23-progress").textContent = selected.length + " / " + sequence.length;
+        if (selected.length === sequence.length) {
+          round += 1;
+          if (round === rounds.length) showSuccess(day.success, number);
+          else showRound();
+        }
+      }));
+    }, displayTimes[round]);
+  };
+  showRound();
 }
 function renderConnectDots(day, number) {
   const points = [[160,28],[178,41],[194,58],[211,81],[225,109],[235,138],[241,167],[242,196],[237,220],[226,244],[210,262],[190,275],[168,283],[145,282],[123,273],[104,259],[88,239],[77,216],[70,191],[69,164],[74,136],[84,110],[98,87],[116,66],[135,46],[153,31]];
